@@ -22,10 +22,10 @@ function formatDate(date: Date) {
 }
 
 function heatClass(count: number) {
-  if (count === 0) return 'bg-gray-100';
-  if (count <= 5) return 'bg-primary/25';
-  if (count <= 15) return 'bg-primary/60';
-  return 'bg-primary';
+  if (count === 0) return 'bg-hairline-soft border border-hairline';
+  if (count <= 5) return 'bg-ink/25';
+  if (count <= 15) return 'bg-ink/60';
+  return 'bg-ink';
 }
 
 function daysUntil(date: Date) {
@@ -84,57 +84,66 @@ export default async function ProfilePage() {
   });
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8 md:space-y-8">
-      <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Card className="bg-white/90 p-6 sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <Avatar className="h-20 w-20 shrink-0">
-              <AvatarFallback className="text-3xl">
+    <main className="space-y-6">
+      <section className="border-b border-hairline pb-6">
+        <p className="geist-eyebrow">ACCOUNT & SETTINGS</p>
+        <h1 className="geist-heading-lg mt-2">个人中心</h1>
+        <p className="geist-body-md mt-2">管理个人信息、目标考试日期与 AI 模型配置。</p>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+        <Card className="h-fit p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Avatar className="h-16 w-16 shrink-0">
+              <AvatarFallback className="text-xl">
                 {user.name.slice(0, 1).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <p className="text-sm font-black text-primary">Profile</p>
-              <h1 className="text-3xl font-black text-navy sm:text-4xl">{user.name}</h1>
-              <p className="mt-1 break-all font-semibold text-muted">{user.email}</p>
-              <p className="mt-2 text-sm font-bold text-muted">
-                注册于 {formatDate(user.createdAt)}
-              </p>
+              <p className="geist-eyebrow">PROFILE</p>
+              <h2 className="geist-heading-md mt-1 truncate">{user.name}</h2>
+              <p className="geist-body-sm mt-0.5 break-all">{user.email}</p>
+              <p className="geist-body-sm mt-1">注册于 {formatDate(user.createdAt)}</p>
             </div>
           </div>
-          <div className="mt-7 rounded-3xl bg-primary-soft p-5">
-            <p className="text-sm font-black text-primary">目标考试</p>
+
+          <div className="mt-6 rounded-[10px] border border-hairline bg-canvas p-4">
+            <p className="geist-eyebrow">TARGET EXAM</p>
             {user.targetExamDate ? (
               <>
-                <p className="mt-2 text-2xl font-black text-navy">
+                <p className="mt-2 font-mono text-xl font-semibold text-ink">
                   {user.targetExamDate.toISOString().slice(0, 10)}
                 </p>
-                <p className="mt-1 font-semibold text-muted">
+                <p className="geist-body-sm mt-1">
                   距离目标还有{' '}
-                  <span className="font-black text-primary">{daysUntil(user.targetExamDate)}</span>{' '}
+                  <span className="font-mono font-medium text-ink">
+                    {daysUntil(user.targetExamDate)}
+                  </span>{' '}
                   天
                 </p>
               </>
             ) : (
-              <p className="mt-2 font-semibold text-muted">还未设置，右侧可配置目标考试时间。</p>
+              <p className="geist-body-sm mt-2">还未设置，可在右侧配置目标考试时间。</p>
             )}
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-softYellow p-4">
-              <p className="text-xs font-black text-muted">连续</p>
-              <p className="mt-2 text-2xl font-black text-navy">{continuousDays}天</p>
+
+          <div className="mt-4 grid grid-cols-3 divide-x divide-hairline rounded-[10px] border border-hairline bg-canvas text-center">
+            <div className="p-3">
+              <p className="geist-body-sm">连续</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-ink">{continuousDays}天</p>
             </div>
-            <div className="rounded-2xl bg-softGreen p-4">
-              <p className="text-xs font-black text-muted">学习</p>
-              <p className="mt-2 text-2xl font-black text-navy">{studiedDays}天</p>
+            <div className="p-3">
+              <p className="geist-body-sm">学习</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-ink">{studiedDays}天</p>
             </div>
-            <div className="rounded-2xl bg-softRose p-4">
-              <p className="text-xs font-black text-muted">最长</p>
-              <p className="mt-2 text-2xl font-black text-navy">{longestStreak}天</p>
+            <div className="p-3">
+              <p className="geist-body-sm">最长</p>
+              <p className="mt-1 font-mono text-lg font-semibold text-ink">{longestStreak}天</p>
             </div>
           </div>
         </Card>
-        <div className="space-y-5">
+
+        <div className="space-y-4">
           <ProfileForms
             initialName={user.name}
             initialTargetExamDate={user.targetExamDate?.toISOString().slice(0, 10) ?? null}
@@ -144,41 +153,47 @@ export default async function ProfilePage() {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="bg-softYellow p-6">
-          <p className="font-black text-muted">累计做题</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">{total}</p>
+        <Card className="p-5">
+          <p className="geist-eyebrow">TOTAL ANSWERED</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-ink">{total}</p>
+          <p className="geist-body-sm mt-1">累计做题</p>
         </Card>
-        <Card className="bg-softBlue p-6">
-          <p className="font-black text-muted">累计正确率</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">
+        <Card className="p-5">
+          <p className="geist-eyebrow">ACCURACY</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-ink">
             {total ? Math.round((correct / total) * 100) : 0}%
           </p>
+          <p className="geist-body-sm mt-1">累计正确率</p>
         </Card>
-        <Card className="bg-softGreen p-6">
-          <p className="font-black text-muted">累计学习天数</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">{studiedDays}</p>
+        <Card className="p-5">
+          <p className="geist-eyebrow">STUDIED DAYS</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-ink">{studiedDays}</p>
+          <p className="geist-body-sm mt-1">累计学习天数</p>
         </Card>
-        <Card className="bg-softRose p-6">
-          <p className="font-black text-muted">最长连续学习</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">{longestStreak}天</p>
+        <Card className="p-5">
+          <p className="geist-eyebrow">LONGEST STREAK</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-ink">{longestStreak}天</p>
+          <p className="geist-body-sm mt-1">最长连续学习</p>
         </Card>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-5 hover:translate-y-0 sm:p-7">
-          <h2 className="text-2xl font-black text-navy">知识点掌握</h2>
-          <div className="mt-6 space-y-4">
+      <section className="grid gap-4 lg:grid-cols-2">
+        <Card className="p-6">
+          <p className="geist-eyebrow">MASTERY BREAKDOWN</p>
+          <h2 className="geist-heading-md mt-1.5">知识点掌握</h2>
+          <div className="mt-5 space-y-4">
             {knowledgeStats.map((item) => (
               <div key={item.id}>
-                <div className="mb-2 flex justify-between text-sm font-black">
-                  <span>
-                    {item.name} · {item.total} 题
+                <div className="mb-1.5 flex items-baseline justify-between gap-2 text-sm">
+                  <span className="truncate font-medium text-ink">
+                    {item.name}{' '}
+                    <span className="font-mono text-xs font-normal text-mute">{item.total} 题</span>
                   </span>
-                  <span>{item.accuracy}%</span>
+                  <span className="font-mono text-xs font-medium text-ink">{item.accuracy}%</span>
                 </div>
-                <div className="h-3 overflow-hidden rounded-full bg-orange-100">
+                <div className="h-1.5 overflow-hidden rounded-full bg-hairline-soft">
                   <div
-                    className="h-full rounded-full bg-primary"
+                    className="h-full rounded-full bg-ink"
                     style={{ width: `${item.accuracy}%` }}
                   />
                 </div>
@@ -186,21 +201,22 @@ export default async function ProfilePage() {
             ))}
           </div>
         </Card>
-        <Card className="p-5 hover:translate-y-0 sm:p-7">
-          <h2 className="text-2xl font-black text-navy">最近 90 天学习热力图</h2>
-          <div className="mt-6 grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-2">
+        <Card className="p-6">
+          <p className="geist-eyebrow">90-DAY HEATMAP</p>
+          <h2 className="geist-heading-md mt-1.5">最近 90 天学习热力图</h2>
+          <div className="mt-5 grid grid-flow-col grid-rows-7 gap-1 overflow-x-auto pb-2">
             {dateKeys.map((date) => {
               const count = heatMap.get(date) ?? 0;
               return (
                 <div
                   key={date}
                   title={`${date}：${count} 题`}
-                  className={`h-4 w-4 rounded ${heatClass(count)}`}
+                  className={`h-3.5 w-3.5 rounded-[3px] ${heatClass(count)}`}
                 />
               );
             })}
           </div>
-          <p className="mt-4 text-sm font-semibold text-muted">颜色越深，表示当天做题越多。</p>
+          <p className="geist-body-sm mt-4">颜色越深，表示当天做题量越多。</p>
         </Card>
       </section>
     </main>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
+  ArrowUpRight,
   BookOpenCheck,
   Brain,
   CalendarCheck,
@@ -202,26 +203,32 @@ export default async function DashboardPage() {
 
   const stats = [
     {
+      eyebrow: 'TOTAL ANSWERED',
       label: '做题总数',
       value: totalAnswers,
       unit: '题',
       icon: FileQuestion,
-      className: 'bg-softYellow',
     },
-    { label: '正确率', value: accuracy, unit: '%', icon: Target, className: 'bg-softBlue' },
     {
+      eyebrow: 'ACCURACY',
+      label: '综合正确率',
+      value: accuracy,
+      unit: '%',
+      icon: Target,
+    },
+    {
+      eyebrow: 'STREAK',
       label: '连续学习',
       value: streakDays,
       unit: '天',
       icon: TrendingUp,
-      className: 'bg-softGreen',
     },
     {
+      eyebrow: aiQuestionCount ? 'AI QUESTIONS' : 'TODAY',
       label: aiQuestionCount ? 'AI 出题' : '今日做题',
       value: aiQuestionCount || todayChoiceAnswers + todayCaseAnswers,
       unit: '题',
       icon: aiQuestionCount ? Sparkles : CalendarCheck,
-      className: 'bg-softRose',
     },
   ];
 
@@ -235,176 +242,282 @@ export default async function DashboardPage() {
     Array.isArray(todayPlanDay?.tasks) ? (todayPlanDay.tasks as string[]) : []
   ).slice(0, 4);
 
+  const shortcuts = [
+    {
+      href: '/practice/ai-generate',
+      icon: Sparkles,
+      eyebrow: 'AI STUDIO',
+      title: 'AI 出题',
+      description: '按薄弱知识点定制选择题与案例题。',
+    },
+    {
+      href: '/practice',
+      icon: BookOpenCheck,
+      eyebrow: 'PRACTICE',
+      title: '开始练习',
+      description: '按知识点模块刷题，定位薄弱环节。',
+    },
+    {
+      href: '/wrong-notes',
+      icon: ClipboardCheck,
+      eyebrow: 'REVIEW',
+      title: '查看错题',
+      description: `当前未掌握错题 ${unmasteredWrong} 道。`,
+    },
+    {
+      href: '/analysis',
+      icon: Brain,
+      eyebrow: 'DIAGNOSIS',
+      title: '学情诊断',
+      description: '分析薄弱知识点与预计通过概率。',
+    },
+    {
+      href: '/plan',
+      icon: CalendarCheck,
+      eyebrow: 'SCHEDULE',
+      title: '学习计划',
+      description: '按倒计时生成每日备考任务。',
+    },
+    {
+      href: '/exam',
+      icon: ScrollText,
+      eyebrow: 'MOCK EXAM',
+      title: '模拟考试',
+      description: '限时完成整套全真模拟卷。',
+    },
+    {
+      href: '/practice/case',
+      icon: ClipboardPenLine,
+      eyebrow: 'CASE STUDY',
+      title: '案例分析',
+      description: '训练系统分析师下午题。',
+    },
+    {
+      href: '/profile',
+      icon: UserRound,
+      eyebrow: 'SETTINGS',
+      title: '个人中心',
+      description: '查看学习热力图与 AI 模型配置。',
+    },
+  ];
+
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8 md:space-y-8">
-      <section className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-        <div className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft backdrop-blur sm:rounded-[2rem] sm:p-8 md:p-10">
-          <p className="mb-4 inline-flex rounded-full bg-primary-soft px-4 py-2 text-sm font-black text-primary">
-            今天也很适合进步一点点
+    <main className="space-y-6">
+      <section className="grid gap-4 lg:grid-cols-[1.5fr_0.5fr]">
+        <Card className="p-6 sm:p-8">
+          <p className="geist-eyebrow">DASHBOARD · SYSTEM ANALYST</p>
+          <h1 className="geist-heading-lg mt-3">欢迎回来，{session.user.name || '学习伙伴'}</h1>
+          <p className="geist-body-md mt-2">
+            {formatChinaDate(new Date())} · {exam.custom ? '目标考试时间' : '最近一次软考约在'}{' '}
+            {formatChinaDate(exam.date)}
+            ，剩余 <span className="font-mono font-medium text-ink">{exam.days}</span> 天
           </p>
-          <h1 className="text-3xl font-black leading-tight tracking-tight text-navy sm:text-4xl md:text-6xl">
-            欢迎回来，{session.user.name || '学习伙伴'}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base font-semibold text-muted sm:text-lg">
-            {formatChinaDate(new Date())} ·{' '}
-            {exam.custom ? '你的目标考试时间是' : '最近一次软考约在'} {formatChinaDate(exam.date)}
-            ，还有 <span className="font-black text-primary">{exam.days}</span> 天
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="w-full sm:w-auto">
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Button asChild className="w-full sm:w-auto">
               <Link href="/practice">
-                <BookOpenCheck className="h-5 w-5" />
+                <BookOpenCheck className="h-4 w-4" />
                 开始练习
               </Link>
             </Button>
-            <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="secondary" className="w-full sm:w-auto">
               <Link href="/wrong-notes">
-                <NotebookPen className="h-5 w-5" />
-                查看错题（{unmasteredWrong}）
+                <NotebookPen className="h-4 w-4" />
+                错题本（{unmasteredWrong}）
               </Link>
             </Button>
-            <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="secondary" className="w-full sm:w-auto">
               <Link href="/profile">
-                <UserRound className="h-5 w-5" />
+                <UserRound className="h-4 w-4" />
                 个人中心
               </Link>
             </Button>
           </div>
-        </div>
-        <Card className="flex flex-col justify-between bg-navy p-6 text-white hover:translate-y-0 sm:p-8">
+        </Card>
+
+        <Card className="flex flex-col justify-between p-6">
           <div>
-            <p className="text-sm font-black text-white/60">考试倒计时</p>
-            <h2 className="mt-3 text-4xl font-black sm:text-5xl">
+            <div className="flex items-center justify-between">
+              <p className="geist-eyebrow">COUNTDOWN</p>
+              <Clock3 className="h-4 w-4 text-mute" />
+            </div>
+            <p className="mt-4 font-mono text-4xl font-semibold tracking-[-0.04em] text-ink">
               {exam.days}
-              <span className="ml-2 text-xl">天</span>
-            </h2>
+              <span className="ml-1.5 font-sans text-sm font-normal text-mute">天</span>
+            </p>
+            <p className="geist-body-sm mt-1">距离目标考试日期</p>
           </div>
-          <div className="mt-8 rounded-[1.25rem] bg-white/10 p-5">
-            <Clock3 className="mb-4 h-8 w-8 text-softYellow" />
-            <p className="font-bold text-white/80">保持每天 20 题，错题复盘比盲目刷题更重要。</p>
+          <div className="mt-6 border-t border-hairline pt-4">
+            <p className="geist-body-sm">保持每日 20 题，错题复盘比盲目刷题更有效。</p>
           </div>
         </Card>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.label} className={`p-6 ${stat.className}`}>
+            <Card key={stat.label} className="p-5">
               <div className="flex items-center justify-between">
-                <p className="font-black text-muted">{stat.label}</p>
-                <span className="rounded-2xl bg-white/70 p-3">
-                  <Icon className="h-5 w-5 text-navy" />
-                </span>
+                <p className="geist-eyebrow">{stat.eyebrow}</p>
+                <Icon className="h-4 w-4 text-mute" />
               </div>
-              <p className="mt-6 text-4xl font-black text-navy sm:text-5xl">
+              <p className="mt-4 font-mono text-3xl font-semibold tracking-[-0.04em] text-ink">
                 {stat.value}
-                <span className="ml-1 text-xl">{stat.unit}</span>
+                <span className="ml-1 font-sans text-sm font-normal text-mute">{stat.unit}</span>
               </p>
+              <p className="geist-body-sm mt-1">{stat.label}</p>
             </Card>
           );
         })}
       </section>
 
       {activePlan ? (
-        <Card className="bg-softYellow p-7 hover:translate-y-0">
-          <h2 className="text-2xl font-black text-navy">今日任务</h2>
-          <p className="mt-2 font-semibold text-muted">来自学习计划：{activePlan.title}</p>
-          <ul className="mt-4 list-disc space-y-1 pl-5 font-bold text-navy">
+        <Card className="p-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <p className="geist-eyebrow">TODAY&apos;S PLAN</p>
+              <h2 className="geist-heading-md mt-2">今日任务</h2>
+              <p className="geist-body-sm mt-1">来自学习计划：{activePlan.title}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="sm">
+                <Link href={`/plan/${activePlan.id}`}>查看计划</Link>
+              </Button>
+              {todayPlanDay ? (
+                <TodayPlanDiagnosisButton
+                  planId={activePlan.id}
+                  planTitle={activePlan.title}
+                  dayNumber={todayPlanDay.dayNumber}
+                  date={getChinaDateKey(todayPlanDay.date)}
+                />
+              ) : null}
+            </div>
+          </div>
+          <ul className="mt-4 space-y-2 border-t border-hairline pt-4 text-sm text-ink">
             {todayTasks.map((task, index) => (
-              <li key={index}>{task}</li>
+              <li key={index} className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
+                <span>{task}</span>
+              </li>
             ))}
           </ul>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button asChild>
-              <Link href={`/plan/${activePlan.id}`}>查看计划</Link>
+        </Card>
+      ) : null}
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <Card className="flex flex-col justify-between p-6">
+          <div>
+            <p className="geist-eyebrow">MASTERY</p>
+            <h2 className="geist-heading-md mt-2">综合掌握度</h2>
+            <p className="mt-3 font-mono text-4xl font-semibold tracking-[-0.04em] text-ink">
+              {accuracy}%
+            </p>
+          </div>
+          <div className="mt-5">
+            <Button asChild variant="secondary" size="sm">
+              <Link href="/analysis">
+                <Brain className="h-4 w-4" />
+                进入学情诊断
+              </Link>
             </Button>
-            {todayPlanDay ? (
-              <TodayPlanDiagnosisButton
-                planId={activePlan.id}
-                planTitle={activePlan.title}
-                dayNumber={todayPlanDay.dayNumber}
-                date={getChinaDateKey(todayPlanDay.date)}
-              />
-            ) : null}
           </div>
         </Card>
-      ) : null}
 
-      <Card className="bg-white/90 p-7 hover:translate-y-0">
-        <h2 className="text-2xl font-black text-navy">综合掌握度</h2>
-        <p className="mt-4 text-4xl font-black text-primary sm:text-5xl">{accuracy}%</p>
-        <Button asChild variant="secondary" className="mt-5">
-          <Link href="/analysis">
-            <Brain className="h-4 w-4" />
-            进入诊断
-          </Link>
-        </Button>
-      </Card>
+        {recentExam ? (
+          <Card className="flex flex-col justify-between p-6">
+            <div>
+              <p className="geist-eyebrow">LATEST MOCK EXAM</p>
+              <h2 className="geist-heading-md mt-2">最近考试成绩</h2>
+              <p className="geist-body-sm mt-1">{recentExam.exam.title}</p>
+              <p className="mt-3 font-mono text-4xl font-semibold tracking-[-0.04em] text-ink">
+                {recentExam.totalScore}
+                <span className="text-lg font-normal text-mute">/{recentExam.exam.totalScore}</span>
+              </p>
+            </div>
+            <div className="mt-5">
+              <Button asChild variant="secondary" size="sm">
+                <Link href={`/exam/${recentExam.id}/result`}>查看成绩报告</Link>
+              </Button>
+            </div>
+          </Card>
+        ) : (
+          <Card className="flex flex-col justify-between p-6">
+            <div>
+              <p className="geist-eyebrow">MOCK EXAM</p>
+              <h2 className="geist-heading-md mt-2">模拟考试</h2>
+              <p className="geist-body-md mt-2">
+                还没有已完成的模拟考试，按真实考场计时检验阶段复习成果。
+              </p>
+            </div>
+            <div className="mt-5">
+              <Button asChild variant="secondary" size="sm">
+                <Link href="/exam">
+                  <ScrollText className="h-4 w-4" />
+                  前往模拟考试
+                </Link>
+              </Button>
+            </div>
+          </Card>
+        )}
+      </section>
 
-      {recentExam ? (
-        <Card className="bg-white/90 p-7 hover:translate-y-0">
-          <h2 className="text-2xl font-black text-navy">最近考试成绩</h2>
-          <p className="mt-3 font-semibold text-muted">{recentExam.exam.title}</p>
-          <p className="mt-4 text-4xl font-black text-primary sm:text-5xl">
-            {recentExam.totalScore}
-            <span className="text-xl text-muted">/{recentExam.exam.totalScore}</span>
-          </p>
-          <Button asChild className="mt-5">
-            <Link href={`/exam/${recentExam.id}/result`}>查看报告</Link>
-          </Button>
-        </Card>
-      ) : null}
-
-      <section className="grid gap-6 lg:grid-cols-3">
-        <Card className="p-7 hover:translate-y-0">
-          <h2 className="mb-5 text-2xl font-black text-navy">最近做题记录</h2>
+      <section className="grid gap-4 lg:grid-cols-3">
+        <Card className="p-6">
+          <p className="geist-eyebrow">RECENT ACTIVITY</p>
+          <h2 className="geist-heading-md mb-4 mt-1.5">最近做题记录</h2>
           {recentAnswers.length ? (
-            <div className="space-y-3">
+            <div className="divide-y divide-hairline">
               {recentAnswers.map((answer) => (
                 <div
                   key={answer.id}
-                  className="flex items-start justify-between gap-3 rounded-2xl bg-warm p-3"
+                  className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                 >
-                  <div>
-                    <p className="font-black text-navy">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-ink">
                       {answer.question.knowledgePoint.parent?.name ??
                         answer.question.knowledgePoint.name}{' '}
                       · {answer.question.knowledgePoint.name}
                     </p>
-                    <p className="text-sm font-semibold text-muted">
+                    <p className="geist-body-sm mt-0.5 font-mono">
                       {formatShortTime(answer.createdAt)}
                     </p>
                   </div>
                   {answer.isCorrect ? (
-                    <CheckCircle2 className="h-6 w-6 text-green-600" aria-label="答对" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-link" aria-label="答对" />
                   ) : (
-                    <XCircle className="h-6 w-6 text-red-500" aria-label="答错" />
+                    <XCircle className="h-4 w-4 shrink-0 text-error" aria-label="答错" />
                   )}
                 </div>
               ))}
             </div>
           ) : (
-            <p className="font-semibold text-muted">还没有做题记录，先开始第一组练习吧。</p>
+            <p className="geist-body-md">还没有做题记录，先开始第一组练习。</p>
           )}
         </Card>
-        <Card className="p-7 hover:translate-y-0">
-          <h2 className="mb-5 flex items-center gap-2 text-2xl font-black text-navy">
-            <TrendingDown className="h-6 w-6 text-primary" />
-            薄弱知识点 Top 5
-          </h2>
+
+        <Card className="p-6">
+          <div className="flex items-center justify-between">
+            <p className="geist-eyebrow">WEAK TOPICS</p>
+            <TrendingDown className="h-4 w-4 text-mute" />
+          </div>
+          <h2 className="geist-heading-md mb-4 mt-1.5">薄弱知识点 Top 5</h2>
           {weakTopics.length ? (
             <div className="space-y-4">
               {weakTopics.map((topic) => (
                 <div key={topic.id}>
-                  <div className="mb-2 flex justify-between text-sm font-black">
-                    <span>
-                      {topic.name} · {topic.total} 题
+                  <div className="mb-1.5 flex items-baseline justify-between gap-2 text-sm">
+                    <span className="truncate font-medium text-ink">
+                      {topic.name}{' '}
+                      <span className="font-mono text-xs font-normal text-mute">
+                        {topic.total} 题
+                      </span>
                     </span>
-                    <span>{topic.accuracy}%</span>
+                    <span className="font-mono text-xs font-medium text-ink">
+                      {topic.accuracy}%
+                    </span>
                   </div>
                   <div
-                    className="h-3 overflow-hidden rounded-full bg-orange-100"
+                    className="h-1.5 overflow-hidden rounded-full bg-hairline-soft"
                     role="progressbar"
                     aria-valuenow={topic.accuracy}
                     aria-valuemin={0}
@@ -412,7 +525,7 @@ export default async function DashboardPage() {
                     aria-label={`${topic.name} 正确率 ${topic.accuracy}%`}
                   >
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-ink"
                       style={{ width: `${topic.accuracy}%` }}
                     />
                   </div>
@@ -420,77 +533,64 @@ export default async function DashboardPage() {
               ))}
             </div>
           ) : (
-            <p className="font-semibold text-muted">完成一些练习后会显示薄弱知识点。</p>
+            <p className="geist-body-md">完成一些练习后会显示薄弱知识点。</p>
           )}
         </Card>
-        <Card className="p-7 hover:translate-y-0">
-          <h2 className="mb-5 text-2xl font-black text-navy">7 天学习趋势</h2>
-          <div className="flex h-40 items-end gap-3">
+
+        <Card className="p-6">
+          <p className="geist-eyebrow">7-DAY TREND</p>
+          <h2 className="geist-heading-md mb-4 mt-1.5">7 天学习趋势</h2>
+          <div className="flex h-40 items-end gap-2.5 pt-2">
             {trend.map((item) => (
               <div key={item.date} className="flex flex-1 flex-col items-center gap-2">
                 <div
-                  className="flex w-full items-end justify-center rounded-t-2xl bg-primary/20"
+                  className="flex w-full items-end justify-center rounded-t-[4px] bg-hairline-soft"
                   style={{ height: `${Math.max(8, (item.count / maxTrendCount) * 120)}px` }}
                 >
                   <div
-                    className="w-full rounded-t-2xl bg-primary"
+                    className="w-full rounded-t-[4px] bg-ink"
                     style={{ height: `${item.accuracy || 10}%` }}
                   />
                 </div>
-                <span className="text-xs font-black text-muted">{item.date}</span>
+                <span className="font-mono text-[11px] text-mute">{item.date}</span>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm font-semibold text-muted">
-            柱高表示做题量，深色高度表示正确率。
-          </p>
+          <p className="geist-body-sm mt-4">柱高表示做题量，深色高度表示正确率。</p>
         </Card>
       </section>
 
-      <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-        <Link
-          href="/practice/ai-generate"
-          className="ose-card group block bg-gradient-to-br from-softYellow to-softRose p-7"
-        >
-          <Sparkles className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">AI 出题</h3>
-          <p className="mt-3 font-semibold text-muted">让 AI 为你量身生成练习题。</p>
-        </Link>
-        <Link href="/practice" className="ose-card group block p-7">
-          <BookOpenCheck className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">开始练习</h3>
-          <p className="mt-3 font-semibold text-muted">按知识点刷题，快速定位薄弱环节。</p>
-        </Link>
-        <Link href="/wrong-notes" className="ose-card group block p-7">
-          <ClipboardCheck className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">查看错题</h3>
-          <p className="mt-3 font-semibold text-muted">当前未掌握错题 {unmasteredWrong} 道。</p>
-        </Link>
-        <Link href="/analysis" className="ose-card group block p-7">
-          <Brain className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">学情诊断</h3>
-          <p className="mt-3 font-semibold text-muted">定位薄弱知识点和通过概率。</p>
-        </Link>
-        <Link href="/plan" className="ose-card group block p-7">
-          <CalendarCheck className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">学习计划</h3>
-          <p className="mt-3 font-semibold text-muted">生成每日备考任务。</p>
-        </Link>
-        <Link href="/exam" className="ose-card group block p-7">
-          <ScrollText className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">模拟考试</h3>
-          <p className="mt-3 font-semibold text-muted">限时完成整套模拟卷。</p>
-        </Link>
-        <Link href="/practice/case" className="ose-card group block p-7">
-          <ClipboardPenLine className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">案例分析</h3>
-          <p className="mt-3 font-semibold text-muted">训练软件设计师下午题。</p>
-        </Link>
-        <Link href="/profile" className="ose-card group block p-7">
-          <UserRound className="h-10 w-10 text-primary" />
-          <h3 className="mt-6 text-2xl font-black text-navy">个人中心</h3>
-          <p className="mt-3 font-semibold text-muted">查看学习热力图和知识点掌握情况。</p>
-        </Link>
+      <section>
+        <div className="mb-4">
+          <p className="geist-eyebrow">QUICK ACCESS</p>
+          <h2 className="geist-heading-md mt-1">工作台入口</h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {shortcuts.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="ose-card-interactive group flex flex-col justify-between p-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="geist-eyebrow">{item.eyebrow}</span>
+                    <ArrowUpRight className="h-4 w-4 text-faint transition-colors group-hover:text-ink" />
+                  </div>
+                  <div className="mt-4 flex items-center gap-2.5">
+                    <Icon className="h-4 w-4 text-ink" />
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-ink">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="geist-body-sm mt-2">{item.description}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </section>
     </main>
   );

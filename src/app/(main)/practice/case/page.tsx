@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ClipboardPenLine } from 'lucide-react';
+import { ArrowUpRight, ClipboardPenLine } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/lib/auth';
 
@@ -26,15 +26,15 @@ export default async function CasePracticePage() {
   const answered = new Set(answeredSubIds.map((row) => row.caseSubQuestionId));
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <p className="mb-3 text-sm font-black text-primary">Case Analysis</p>
-        <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">案例分析练习</h1>
-        <p className="mt-3 font-semibold text-muted">
-          覆盖下午题常见的数据流图、数据库、UML、算法和设计模式。
+    <main className="space-y-6">
+      <section className="border-b border-hairline pb-6">
+        <p className="geist-eyebrow">CASE ANALYSIS</p>
+        <h1 className="geist-heading-lg mt-2">案例分析练习</h1>
+        <p className="geist-body-md mt-2">
+          覆盖下午场常见的系统分析、数据库设计、UML 建模、架构与算法案例题。
         </p>
       </section>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {cases.map((item) => {
           const isAnswered =
             item.caseScenario?.subQuestions.some((sub) => answered.has(sub.id)) ?? false;
@@ -42,23 +42,32 @@ export default async function CasePracticePage() {
             <Link
               key={item.id}
               href={`/practice/case/${item.id}`}
-              className="ose-card block bg-[#E9D5FF]/70 p-6"
+              className="ose-card-interactive group flex flex-col justify-between p-6"
             >
-              <ClipboardPenLine className="h-10 w-10 text-primary" />
-              <div className="mt-5 flex flex-wrap gap-2">
-                <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-black text-primary">
-                  第 {item.questionNumber} 题
-                </span>
-                <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-black text-navy">
-                  {item.knowledgePoint.name}
-                </span>
-                <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-black text-muted">
-                  难度 {item.difficulty}
-                </span>
+              <div>
+                <div className="flex items-center justify-between">
+                  <ClipboardPenLine className="h-4 w-4 text-mute transition-colors group-hover:text-ink" />
+                  <ArrowUpRight className="h-4 w-4 text-faint transition-colors group-hover:text-ink" />
+                </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
+                    第 {item.questionNumber} 题
+                  </span>
+                  <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 text-xs font-medium text-body">
+                    {item.knowledgePoint.name}
+                  </span>
+                  <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-mute">
+                    难度 {item.difficulty}
+                  </span>
+                </div>
+                <h2 className="geist-heading-md mt-4 line-clamp-3">{item.content}</h2>
               </div>
-              <h2 className="mt-4 text-2xl font-black text-navy">{item.content}</h2>
-              <p className="mt-3 font-semibold text-muted">
-                {isAnswered ? '已作答，可继续查看或重做' : '未作答'}
+              <p
+                className={`mt-5 border-t border-hairline pt-3 text-xs font-medium ${
+                  isAnswered ? 'text-link' : 'text-mute'
+                }`}
+              >
+                {isAnswered ? '已作答 · 可查看解析或重做' : '未作答'}
               </p>
             </Link>
           );

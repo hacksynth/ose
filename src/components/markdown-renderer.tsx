@@ -40,7 +40,7 @@ function MarkdownRendererImpl({ content, className }: { content: string; classNa
   return (
     <div
       className={cn(
-        'prose prose-sm max-w-none text-navy prose-headings:text-navy prose-strong:text-navy prose-code:rounded prose-code:bg-warm prose-code:px-1 prose-pre:rounded-2xl prose-pre:bg-warm prose-li:my-1',
+        'prose prose-sm max-w-none text-body prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-headings:text-ink prose-strong:font-semibold prose-strong:text-ink prose-a:text-link prose-blockquote:border-l-2 prose-blockquote:border-ink prose-blockquote:bg-hairline-soft/60 prose-blockquote:py-1 prose-blockquote:pl-4 prose-blockquote:not-italic prose-code:rounded-[4px] prose-code:border prose-code:border-hairline prose-code:bg-canvas prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[13px] prose-code:text-ink prose-pre:rounded-[12px] prose-pre:border prose-pre:border-hairline prose-pre:bg-canvas-elevated prose-pre:text-ink prose-li:my-1 prose-table:border prose-table:border-hairline prose-th:border prose-th:border-hairline prose-th:bg-hairline-soft/60 prose-th:px-3 prose-th:py-2 prose-td:border prose-td:border-hairline prose-td:px-3 prose-td:py-2',
         className
       )}
     >

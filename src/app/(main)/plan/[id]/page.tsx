@@ -17,45 +17,51 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
   if (!plan) notFound();
   const completed = plan.days.filter((day) => day.completed).length;
   const today = new Date().toISOString().slice(0, 10);
+  const pct = Math.round((completed / Math.max(1, plan.days.length)) * 100);
+
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <p className="mb-3 text-sm font-black text-primary">Plan Detail</p>
-        <h1 className="text-3xl font-black text-navy sm:text-4xl">{plan.title}</h1>
-        <p className="mt-3 font-semibold text-muted">
+    <main className="space-y-6">
+      <Card className="p-6 sm:p-8">
+        <p className="geist-eyebrow">PLAN DETAIL</p>
+        <h1 className="geist-heading-lg mt-2">{plan.title}</h1>
+        <p className="geist-body-sm mt-2 font-mono">
           目标 {plan.targetExamDate.toISOString().slice(0, 10)} · 共 {plan.totalDays} 天 · 完成{' '}
-          {Math.round((completed / Math.max(1, plan.days.length)) * 100)}%
+          {pct}%
         </p>
-        <div className="mt-5 h-3 overflow-hidden rounded-full bg-orange-100">
-          <div
-            className="h-full rounded-full bg-primary"
-            style={{ width: `${(completed / Math.max(1, plan.days.length)) * 100}%` }}
-          />
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-hairline-soft">
+          <div className="h-full rounded-full bg-ink" style={{ width: `${pct}%` }} />
         </div>
-      </section>
-      <Card className="p-5 hover:translate-y-0 sm:p-7">
+      </Card>
+
+      <Card className="p-6">
         <MarkdownRenderer content={plan.content} />
       </Card>
+
       <section className="grid gap-4 md:grid-cols-2">
         {plan.days.map((day) => {
           const dateKey = day.date.toISOString().slice(0, 10);
           const tasks = Array.isArray(day.tasks) ? (day.tasks as string[]) : [];
+          const isToday = dateKey === today;
           return (
-            <Card
-              key={day.id}
-              className={`p-5 hover:translate-y-0 ${dateKey === today ? 'bg-softYellow' : ''}`}
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h2 className="font-black text-navy">
-                  第 {day.dayNumber} 天 · {dateKey}
-                </h2>
+            <Card key={day.id} className={`p-5 ${isToday ? 'border-ink' : ''}`}>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <h2 className="font-mono text-sm font-semibold text-ink">
+                    第 {day.dayNumber} 天 · {dateKey}
+                  </h2>
+                  {isToday ? (
+                    <span className="rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] font-medium uppercase text-on-primary">
+                      TODAY
+                    </span>
+                  ) : null}
+                </div>
                 <PlanDayToggle
                   planId={plan.id}
                   dayNumber={day.dayNumber}
                   initialCompleted={day.completed}
                 />
               </div>
-              <ul className="mt-3 list-disc space-y-1 pl-5 font-semibold text-muted">
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-body">
                 {tasks.map((task, index) => (
                   <li key={index}>{task}</li>
                 ))}
@@ -64,7 +70,8 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
           );
         })}
       </section>
-      <section className="flex justify-end rounded-[1.5rem] bg-white/80 p-5 shadow-soft sm:rounded-[2rem]">
+
+      <section className="flex justify-end border-t border-hairline pt-4">
         <PlanDeleteButton planId={plan.id} afterDelete="redirect" />
       </section>
     </main>

@@ -54,9 +54,7 @@ export function AIWrongNoteExplanationButton({
   const [submitting, setSubmitting] = useState(false);
   const controllerRef = useRef<AbortController | null>(null);
   const hasInitialRef = useRef(Boolean(initialGeneration));
-  const initialKey = initialGeneration
-    ? `${initialGeneration.id}:${initialGeneration.status}`
-    : '';
+  const initialKey = initialGeneration ? `${initialGeneration.id}:${initialGeneration.status}` : '';
 
   useEffect(() => {
     if (initialGeneration) setGeneration(initialGeneration);
@@ -145,21 +143,22 @@ export function AIWrongNoteExplanationButton({
   const disabled = loading || submitting || active || !aiStatus.configured;
 
   return (
-    <div className="mt-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
+          size="sm"
           variant={completed ? 'secondary' : 'default'}
           onClick={() => generate(completed || failed)}
           disabled={disabled}
           title={!aiStatus.configured ? '请先配置文本 AI，生图 AI 不会启用文字讲解' : undefined}
         >
           {loading || submitting || active ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : completed || failed ? (
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw className="h-3.5 w-3.5" />
           ) : (
-            <Lightbulb className="h-4 w-4" />
+            <Lightbulb className="h-3.5 w-3.5" />
           )}
           {loading
             ? '加载讲解...'
@@ -176,17 +175,17 @@ export function AIWrongNoteExplanationButton({
                       : '未配置文本 AI'}
         </Button>
         {!aiStatus.configured ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" size="sm">
             <Link href="/profile">去配置</Link>
           </Button>
         ) : null}
         {generation?.status ? (
           <span
             className={cn(
-              'rounded-full px-3 py-1 text-xs font-black',
-              generation.status === 'COMPLETED' && 'bg-green-100 text-green-700',
-              active && 'bg-amber-100 text-amber-700',
-              generation.status === 'FAILED' && 'bg-red-100 text-red-600'
+              'rounded-full border px-2.5 py-0.5 text-xs font-medium',
+              generation.status === 'COMPLETED' && 'border-link/25 bg-link-soft/45 text-link-deep',
+              active && 'border-warning/35 bg-warning-soft text-warning-deep',
+              generation.status === 'FAILED' && 'border-error/25 bg-error-soft text-error'
             )}
           >
             {generation.status === 'PENDING'
@@ -201,20 +200,20 @@ export function AIWrongNoteExplanationButton({
       </div>
 
       {!aiStatus.configured ? (
-        <p className="mt-3 rounded-2xl bg-softYellow px-4 py-3 text-sm font-bold text-muted">
+        <p className="mt-3 rounded-[6px] border border-hairline bg-hairline-soft/60 px-3.5 py-2.5 text-xs text-body">
           AI 深度讲解需要配置文本 AI；生图 AI 只用于错题讲解图。
         </p>
       ) : null}
 
       {failed && generation.errorMessage ? (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+        <p className="mt-3 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-xs text-error">
           {generation.errorMessage}
         </p>
       ) : null}
 
       {completed && generation.content ? (
-        <Card className="mt-4 bg-softYellow/60 p-5 hover:translate-y-0">
-          <div className="mb-4 flex justify-end">
+        <Card className="mt-4 bg-canvas-elevated p-5">
+          <div className="mb-3 flex justify-end">
             <ContinueAIChatButton
               title="AI 深度讲解"
               messages={[

@@ -3,9 +3,8 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { BookOpenCheck, LogOut, Menu, UserRound } from 'lucide-react';
+import { LogOut, Menu, UserRound } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 
 const navItems = [
+  { href: '/dashboard', label: '概览' },
   { href: '/practice', label: '练习' },
   { href: '/knowledge', label: '知识点' },
   { href: '/exam', label: '模拟考试' },
@@ -24,7 +24,6 @@ const navItems = [
   { href: '/analysis', label: '学情诊断' },
   { href: '/wrong-notes', label: '错题本' },
   { href: '/tasks', label: '任务队列' },
-  { href: '/profile', label: '个人中心' },
 ];
 
 export function MainNav({ userName, userEmail }: { userName: string; userEmail?: string | null }) {
@@ -43,83 +42,83 @@ export function MainNav({ userName, userEmail }: { userName: string; userEmail?:
   }
 
   return (
-    <header className="sticky top-2 z-40 mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/85 px-3 py-3 shadow-soft backdrop-blur md:top-4 md:rounded-[1.5rem] md:px-6">
-      <Link
-        href="/dashboard"
-        className="flex min-w-0 items-center gap-2 font-black text-navy sm:gap-3"
-      >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-soft sm:h-11 sm:w-11">
-          <BookOpenCheck className="h-5 w-5 sm:h-6 sm:w-6" />
-        </span>
-        <span className="min-w-0 leading-tight">
-          <span className="block text-xl tracking-tight sm:text-2xl">OSE</span>
-          <span className="block truncate text-xs font-extrabold text-muted">软考备考</span>
-        </span>
-      </Link>
+    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur">
+      <div className="ose-container flex h-14 items-center justify-between gap-3">
+        <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 text-ink">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-ink font-mono text-xs font-semibold text-on-primary">
+            O
+          </span>
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">OSE</span>
+            <span className="hidden truncate font-mono text-[11px] font-medium text-mute lg:inline">
+              系统分析师
+            </span>
+          </span>
+        </Link>
 
-      <nav className="hidden items-center gap-1 md:flex lg:gap-2">
-        {navItems.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'rounded-2xl px-3 py-2 text-sm font-extrabold text-muted transition hover:bg-primary-soft hover:text-navy lg:px-4',
-                active && 'bg-primary-soft text-primary ring-2 ring-primary/10'
-              )}
+        <nav className="hidden items-center gap-0.5 md:flex">
+          {navItems.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'rounded-full px-3 py-1.5 text-sm font-normal text-body transition-colors hover:text-ink',
+                  active && 'bg-hairline-soft font-medium text-ink'
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full p-1 transition-colors hover:bg-hairline-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+              aria-label="打开用户菜单"
             >
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            className="flex shrink-0 cursor-pointer items-center gap-2 rounded-2xl p-1 transition hover:bg-primary-soft sm:gap-3"
-            aria-label="打开用户菜单"
-          >
-            <Avatar>
-              <AvatarFallback>{initial}</AvatarFallback>
-            </Avatar>
-            <Menu className="h-5 w-5 text-muted md:hidden" />
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>
-            <span className="block text-navy">{userName}</span>
-            <span className="font-semibold">{userEmail}</span>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem asChild>
-            <Link href="/profile">
-              <UserRound className="mr-2 h-4 w-4" />
-              个人中心
-            </Link>
-          </DropdownMenuItem>
-          <div className="md:hidden">
-            {navItems
-              .filter((item) => item.href !== '/profile')
-              .map((item) => (
+              <Avatar>
+                <AvatarFallback>{initial}</AvatarFallback>
+              </Avatar>
+              <Menu className="h-4 w-4 text-body md:hidden" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuLabel className="normal-case">
+              <span className="block font-sans text-sm font-medium text-ink">{userName}</span>
+              <span className="block truncate font-sans text-xs font-normal text-mute">
+                {userEmail}
+              </span>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/profile">
+                <UserRound className="mr-2 h-4 w-4 text-mute" />
+                个人中心
+              </Link>
+            </DropdownMenuItem>
+            <div className="md:hidden">
+              <DropdownMenuSeparator />
+              {navItems.map((item) => (
                 <DropdownMenuItem key={item.href} asChild>
                   <Link href={item.href}>{item.label}</Link>
                 </DropdownMenuItem>
               ))}
-          </div>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={(event) => event.preventDefault()}>
-            <Button
-              variant="ghost"
-              className="h-auto w-full justify-start p-0 font-extrabold"
-              onClick={handleSignOut}
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={handleSignOut}
+              className="text-error focus:bg-error-soft focus:text-error"
             >
-              <LogOut className="h-4 w-4" /> 退出登录
-            </Button>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+              <LogOut className="mr-2 h-4 w-4" />
+              退出登录
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     </header>
   );
 }

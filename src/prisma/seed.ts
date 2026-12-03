@@ -1,5 +1,5 @@
 /**
- * Seed the OSE database from the 51CTO 软件设计师 historical exam dataset.
+ * Seed the OSE database from the 51CTO 系统分析师 historical exam dataset.
  *
  * This is the canonical seed for self-deployments — all 41 历年真题 are baked
  * into the binary via `data/51cto-seed.json`. Running `npm run db:seed` first

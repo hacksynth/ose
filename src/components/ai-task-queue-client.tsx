@@ -82,22 +82,22 @@ const STATUS_OPTIONS = [
 const statusMeta: Record<TaskStatus, { label: string; className: string; icon: LucideIcon }> = {
   PENDING: {
     label: '待处理',
-    className: 'bg-amber-100 text-amber-800',
+    className: 'border-warning/35 bg-warning-soft text-warning-deep',
     icon: Clock3,
   },
   RUNNING: {
     label: '生成中',
-    className: 'bg-blue-100 text-blue-800',
+    className: 'border-link/25 bg-link-soft/50 text-link-deep',
     icon: Loader2,
   },
   COMPLETED: {
     label: '已完成',
-    className: 'bg-green-100 text-green-800',
+    className: 'border-hairline bg-canvas text-ink',
     icon: CheckCircle2,
   },
   FAILED: {
     label: '失败',
-    className: 'bg-red-100 text-red-700',
+    className: 'border-error/25 bg-error-soft text-error',
     icon: XCircle,
   },
 };
@@ -155,21 +155,30 @@ function StatusBadge({ task }: { task: TaskItem }) {
   return (
     <span
       className={cn(
-        'inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black',
+        'inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium',
         meta.className
       )}
     >
-      <Icon className={cn('h-3.5 w-3.5', task.processState === 'RUNNING' && 'animate-spin')} />
+      <Icon className={cn('h-3 w-3', task.processState === 'RUNNING' && 'animate-spin')} />
       {statusLabel(task)}
     </span>
   );
 }
 
-function StatTile({ label, value, tone }: { label: string; value: string | number; tone: string }) {
+function StatTile({
+  eyebrow,
+  label,
+  value,
+}: {
+  eyebrow: string;
+  label: string;
+  value: string | number;
+}) {
   return (
-    <Card className={cn('p-5 hover:translate-y-0', tone)}>
-      <p className="text-xs font-black text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-black text-navy">{value}</p>
+    <Card className="p-5">
+      <p className="geist-eyebrow">{eyebrow}</p>
+      <p className="mt-3 font-mono text-3xl font-semibold text-ink">{value}</p>
+      <p className="geist-body-sm mt-1">{label}</p>
     </Card>
   );
 }
@@ -265,84 +274,81 @@ export function AITaskQueueClient() {
   const summary = useMemo(() => {
     const counts = data?.counts ?? { PENDING: 0, RUNNING: 0, COMPLETED: 0, FAILED: 0 };
     return [
-      { label: '进程排队', value: data?.queue.queued ?? 0, tone: 'bg-softYellow' },
+      { eyebrow: 'QUEUED', label: '进程排队', value: data?.queue.queued ?? 0 },
       {
+        eyebrow: 'RUNNING',
         label: '当前运行',
         value: `${data?.queue.running ?? 0}/${data?.queue.concurrency ?? 0}`,
-        tone: 'bg-softBlue',
       },
-      { label: '失败任务', value: counts.FAILED, tone: 'bg-softRose' },
-      { label: '已完成', value: counts.COMPLETED, tone: 'bg-softGreen' },
+      { eyebrow: 'FAILED', label: '失败任务', value: counts.FAILED },
+      { eyebrow: 'COMPLETED', label: '已完成', value: counts.COMPLETED },
     ];
   }, [data]);
 
   const items = data?.items ?? [];
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8 md:space-y-8">
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="min-w-0">
-            <p className="mb-3 text-sm font-black text-primary">Task Queue</p>
-            <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">任务队列</h1>
-            <p className="mt-3 font-semibold text-muted">错题讲解图生成任务状态</p>
+    <main className="space-y-6">
+      <section className="flex flex-col gap-5 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <p className="geist-eyebrow">TASK QUEUE</p>
+          <h1 className="geist-heading-lg mt-2">任务队列</h1>
+          <p className="geist-body-md mt-2">错题讲解图后台生成任务实时状态。</p>
+        </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="w-full sm:w-44">
+            <OSESelect
+              value={status}
+              options={STATUS_OPTIONS}
+              onChange={(value) => {
+                setPage(1);
+                setStatus(value);
+              }}
+            />
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="w-full sm:w-44">
-              <OSESelect
-                value={status}
-                options={STATUS_OPTIONS}
-                onChange={(value) => {
-                  setPage(1);
-                  setStatus(value);
-                }}
-              />
-            </div>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => load(true)}
-              disabled={refreshing || clearingFailed}
-            >
-              {refreshing ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <RefreshCw className="h-4 w-4" />
-              )}
-              刷新
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={clearFailedTasks}
-              disabled={clearingFailed || loading || !(data?.counts.FAILED ?? 0)}
-              className="bg-red-50 text-red-700 shadow-none hover:bg-red-100"
-            >
-              {clearingFailed ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Trash2 className="h-4 w-4" />
-              )}
-              清除失败任务
-            </Button>
-          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => load(true)}
+            disabled={refreshing || clearingFailed}
+          >
+            {refreshing ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <RefreshCw className="h-4 w-4" />
+            )}
+            刷新
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={clearFailedTasks}
+            disabled={clearingFailed || loading || !(data?.counts.FAILED ?? 0)}
+          >
+            {clearingFailed ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Trash2 className="h-4 w-4" />
+            )}
+            清除失败任务
+          </Button>
         </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.map((item) => (
-          <StatTile key={item.label} label={item.label} value={item.value} tone={item.tone} />
+          <StatTile key={item.label} eyebrow={item.eyebrow} label={item.label} value={item.value} />
         ))}
       </section>
 
-      <Card className="overflow-hidden hover:translate-y-0">
-        <div className="flex flex-col gap-3 border-b border-orange-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 font-black text-navy">
-            <Rows3 className="h-5 w-5 text-primary" />
+      <Card className="overflow-hidden">
+        <div className="flex flex-col gap-2 border-b border-hairline px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <Rows3 className="h-4 w-4 text-mute" />
             最近任务
           </div>
           {data ? (
-            <p className="text-sm font-bold text-muted">
+            <p className="font-mono text-xs text-mute">
               第 {data.pagination.page}/{data.pagination.totalPages} 页 · 共 {data.pagination.total}{' '}
               个任务
             </p>
@@ -350,20 +356,20 @@ export function AITaskQueueClient() {
         </div>
 
         {message ? (
-          <div className="m-5 flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-700">
+          <div className="m-5 flex items-center gap-2 rounded-[6px] border border-error/25 bg-error-soft px-4 py-3 text-sm text-error">
             <AlertTriangle className="h-4 w-4" />
             {message}
           </div>
         ) : null}
 
         {loading ? (
-          <div className="flex min-h-64 items-center justify-center gap-3 font-black text-muted">
-            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          <div className="flex min-h-64 items-center justify-center gap-2 text-sm text-mute">
+            <Loader2 className="h-4 w-4 animate-spin text-ink" />
             加载任务队列...
           </div>
         ) : items.length ? (
           <div className="overflow-x-auto">
-            <div className="hidden min-w-[1040px] grid-cols-[150px_1fr_132px_160px_132px_120px] gap-4 bg-warm px-5 py-3 text-xs font-black text-muted md:grid">
+            <div className="hidden min-w-[1000px] grid-cols-[150px_1fr_132px_168px_132px_124px] gap-4 border-b border-hairline bg-canvas px-5 py-2.5 font-mono text-[11px] font-medium uppercase text-mute md:grid">
               <span>状态</span>
               <span>任务</span>
               <span>风格</span>
@@ -371,46 +377,48 @@ export function AITaskQueueClient() {
               <span>时间</span>
               <span>结果</span>
             </div>
-            <div className="min-w-full divide-y divide-orange-100 md:min-w-[1040px]">
+            <div className="min-w-full divide-y divide-hairline md:min-w-[1000px]">
               {items.map((task) => (
                 <div
                   key={task.id}
-                  className="grid gap-4 px-5 py-4 md:grid-cols-[150px_1fr_132px_160px_132px_120px] md:items-start"
+                  className="grid gap-4 px-5 py-4 md:grid-cols-[150px_1fr_132px_168px_132px_124px] md:items-start"
                 >
                   <div className="flex flex-wrap items-center gap-2 md:block">
                     <StatusBadge task={task} />
-                    <p className="mt-2 font-mono text-[11px] font-bold text-muted md:block">
+                    <p className="mt-1.5 font-mono text-[11px] text-mute md:block">
                       {task.id.slice(0, 10)}
                     </p>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-xs font-black text-primary">{task.knowledgePoint}</p>
-                    <p className="mt-1 font-bold leading-6 text-navy">
+                    <p className="font-mono text-xs text-mute">{task.knowledgePoint}</p>
+                    <p className="mt-1 text-sm font-medium leading-6 text-ink">
                       {compactText(task.questionContent)}
                     </p>
                     {task.errorMessage ? (
-                      <p className="mt-2 rounded-2xl bg-red-50 px-3 py-2 text-xs font-bold leading-5 text-red-700">
+                      <p className="mt-2 rounded-[6px] border border-error/25 bg-error-soft px-3 py-2 text-xs leading-5 text-error">
                         {task.errorMessage}
                       </p>
                     ) : null}
                   </div>
 
-                  <div className="text-sm font-black text-navy">
-                    <span className="md:hidden">风格：</span>
-                    {imageStyleLabel(task.imageStyle)}
-                    <p className="mt-1 text-xs font-bold text-muted">{task.imageSize}</p>
+                  <div className="text-sm text-ink">
+                    <span className="text-mute md:hidden">风格：</span>
+                    <span className="font-medium">{imageStyleLabel(task.imageStyle)}</span>
+                    <p className="mt-1 font-mono text-xs text-mute">{task.imageSize}</p>
                   </div>
 
-                  <div className="text-sm font-black text-navy">
-                    <span className="md:hidden">模型：</span>
-                    {task.provider} / {task.model}
-                    <p className="mt-1 text-xs font-bold text-muted">
-                      提示词：{task.promptProvider} / {task.promptModel}
+                  <div className="text-sm text-ink">
+                    <span className="text-mute md:hidden">模型：</span>
+                    <span className="font-mono text-xs font-medium">
+                      {task.provider} / {task.model}
+                    </span>
+                    <p className="mt-1 font-mono text-[11px] text-mute">
+                      {task.promptProvider} / {task.promptModel}
                     </p>
                   </div>
 
-                  <div className="text-sm font-bold text-muted">
+                  <div className="font-mono text-xs text-mute">
                     <p>
                       <span className="md:hidden">创建：</span>
                       {formatDate(task.createdAt)}
@@ -419,11 +427,11 @@ export function AITaskQueueClient() {
                     <p className="mt-1">更新 {formatDate(task.updatedAt)}</p>
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {task.imageUrl ? (
                       <Button asChild variant="secondary" size="sm">
                         <a href={task.imageUrl} target="_blank" rel="noreferrer">
-                          <ImageIcon className="h-4 w-4" />
+                          <ImageIcon className="h-3.5 w-3.5" />
                           图片
                         </a>
                       </Button>
@@ -431,7 +439,7 @@ export function AITaskQueueClient() {
                     {task.wrongNoteId ? (
                       <Button asChild variant="ghost" size="sm">
                         <Link href="/wrong-notes">
-                          <ExternalLink className="h-4 w-4" />
+                          <ExternalLink className="h-3.5 w-3.5" />
                           错题
                         </Link>
                       </Button>
@@ -442,28 +450,30 @@ export function AITaskQueueClient() {
             </div>
           </div>
         ) : (
-          <div className="flex min-h-64 flex-col items-center justify-center gap-3 px-5 text-center">
-            <Rows3 className="h-8 w-8 text-primary" />
-            <p className="font-black text-navy">暂无任务</p>
+          <div className="flex min-h-64 flex-col items-center justify-center gap-2 px-5 text-center">
+            <Rows3 className="h-6 w-6 text-mute" />
+            <p className="text-sm font-medium text-ink">暂无任务</p>
           </div>
         )}
 
         {data && data.pagination.totalPages > 1 ? (
-          <div className="flex items-center justify-between border-t border-orange-100 px-5 py-4">
+          <div className="flex items-center justify-between border-t border-hairline px-5 py-3">
             <Button
               type="button"
               variant="secondary"
+              size="sm"
               disabled={page <= 1}
               onClick={() => setPage((value) => Math.max(1, value - 1))}
             >
               上一页
             </Button>
-            <span className="text-sm font-black text-muted">
+            <span className="font-mono text-xs text-mute">
               {data.pagination.page}/{data.pagination.totalPages}
             </span>
             <Button
               type="button"
               variant="secondary"
+              size="sm"
               disabled={page >= data.pagination.totalPages}
               onClick={() => setPage((value) => value + 1)}
             >

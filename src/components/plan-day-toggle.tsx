@@ -1,8 +1,16 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
-export function PlanDayToggle({ planId, dayNumber, initialCompleted }: { planId: string; dayNumber: number; initialCompleted: boolean }) {
+export function PlanDayToggle({
+  planId,
+  dayNumber,
+  initialCompleted,
+}: {
+  planId: string;
+  dayNumber: number;
+  initialCompleted: boolean;
+}) {
   const [completed, setCompleted] = useState(initialCompleted);
   const [pending, setPending] = useState(false);
 
@@ -14,8 +22,8 @@ export function PlanDayToggle({ planId, dayNumber, initialCompleted }: { planId:
     setPending(true);
     try {
       const response = await fetch(`/api/plan/${planId}/day/${dayNumber}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ completed: next }),
       });
       if (!response.ok) setCompleted(previous);
@@ -26,5 +34,14 @@ export function PlanDayToggle({ planId, dayNumber, initialCompleted }: { planId:
     }
   }
 
-  return <input aria-label={`标记第${dayNumber}天完成`} type="checkbox" checked={completed} onChange={toggle} disabled={pending} className="h-5 w-5 accent-primary" />;
+  return (
+    <input
+      aria-label={`标记第${dayNumber}天完成`}
+      type="checkbox"
+      checked={completed}
+      onChange={toggle}
+      disabled={pending}
+      className="h-4 w-4 cursor-pointer accent-ink"
+    />
+  );
 }

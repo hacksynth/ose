@@ -9,20 +9,18 @@
 Open Software Exam
 ```
 
-Open-source AI-powered exam preparation platform for China's Software Professional Qualification Exam
+Open-source AI-powered exam preparation platform for China's Software Professional Qualification Exam (**System Analyst / 系统分析师**)
 
 [![GitHub Stars](https://img.shields.io/github/stars/hacksynth/ose?style=social)](https://github.com/hacksynth/ose/stargazers)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![CI](https://github.com/hacksynth/ose/actions/workflows/ci.yml/badge.svg)](https://github.com/hacksynth/ose/actions/workflows/ci.yml)
 
-[中文文档](README_CN.md)
-
-Screenshots coming soon
+[中文文档](README_CN.md) · [Design System](DESIGN.md)
 
 ## What is OSE?
 
-OSE (Open Software Exam) is an open-source exam preparation platform built for China's Software Professional Qualification Exam, starting with the Software Designer track. It combines structured question practice, case analysis, mock exams, learning analytics, and AI assistance into one self-hostable learning workspace.
+OSE (Open Software Exam) is an open-source exam preparation platform built for China's Software Professional Qualification Exam, focused on the **System Analyst (系统分析师)** track. It combines structured question practice, case analysis, mock exams, wrong-note review, learning analytics, and AI assistance into one self-hostable learning workspace.
 
 OSE is designed for candidates who want a repeatable study system, teachers who need transparent question banks, and teams that want a private AI-enabled training platform. The project focuses on practical exam workflows: learn a knowledge point, practice questions, review mistakes, run a mock exam, and adjust the plan based on data.
 
@@ -31,10 +29,11 @@ The core promise is simple: **AI-Powered**, **Open Source**, and **Self-hostable
 ## Features
 
 - 📚 **Built-in question bank**: 41 历年真题 (2014–2025) — 1579 questions total: 1483 multiple-choice questions and 96 case-analysis questions, with the case-analysis questions further split into 263 sub-questions; AI-classified into a 56-node knowledge tree, baked into the seed so a fresh `db:seed` immediately produces a usable study workspace.
-- 🤖 **AI assistance**: Claude, OpenAI, Gemini, and custom endpoints for explanations, grading, question generation, diagnosis, and study plans.
+- 🤖 **AI assistance**: Claude, OpenAI, Gemini, and custom endpoints for deep explanations, case grading, question generation, learning diagnosis, wrong-note study cards, and personalized study plans.
 - 📊 **Learning analytics**: mastery heatmaps, weak-area diagnosis, predicted scores, and pass probability evaluation.
 - 📝 **Mock exams**: realistic exam sessions with countdown timers, answer sheets, and result reports.
 - 🧭 **Smart study plans**: AI-generated personalized preparation plans based on target date and current progress.
+- ✨ **Minimalist Geist-inspired UI**: clean ink-on-canvas interface powered by Geist Sans & Geist Mono, 1px hairline cards, and high-contrast typography (see [DESIGN.md](DESIGN.md)).
 - 🖥️ **Multi-platform**: Web app, Tauri desktop installer (Windows/Linux/macOS), and Android-ready PWA.
 - 🔌 **Multi-provider AI**: Claude, OpenAI, Gemini, and OpenAI-compatible custom APIs.
 
@@ -43,6 +42,7 @@ The core promise is simple: **AI-Powered**, **Open Source**, and **Self-hostable
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?logo=tailwindcss&logoColor=white)
+![Geist](https://img.shields.io/badge/Geist-Typography-171717)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?logo=sqlite&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-roadmap-4169E1?logo=postgresql&logoColor=white)
@@ -95,6 +95,7 @@ node scripts/capture-screenshots.mjs
 - [x] Phase 1: 选择题题库 + 练习 + 错题本
 - [x] Phase 2: 案例分析题 + 模拟考试 + 知识点体系
 - [x] Phase 3: AI 辅助（讲解/批改/出题/诊断/学习计划）
+- [x] Geist 风格 UI 重构与系统分析师备考定位
 - [x] Tauri 桌面版（支持 BUNDLE_NODE=1 自包含 Node.js）
 - [ ] 更多软考科目支持（信息系统项目管理师等）
 - [x] 历年真题内置（2014–2025，41 套，1579 题：1483 选择题 + 96 案例题 / 263 小问）

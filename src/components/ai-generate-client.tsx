@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, Loader2, PencilLine, Sparkles } from 'lucide-react';
+import { Bot, Loader2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { OSESelect } from '@/components/ose-select';
@@ -26,18 +26,20 @@ const counts = [5, 10, 15, 20];
 
 function stars(value: number, onChange: (value: number) => void) {
   return (
-    <div className="flex gap-1">
+    <div className="flex gap-1.5">
       {[1, 2, 3, 4, 5].map((item) => (
         <button
           key={item}
           type="button"
           onClick={() => onChange(item)}
           className={cn(
-            'text-3xl transition hover:scale-110',
-            item <= value ? 'text-primary' : 'text-orange-100'
+            'flex h-8 w-8 items-center justify-center rounded-[6px] border font-mono text-sm transition-colors',
+            item <= value
+              ? 'border-ink bg-ink text-on-primary'
+              : 'border-hairline bg-canvas text-mute hover:border-[#d4d4d4] hover:text-ink'
           )}
         >
-          ★
+          {item}
         </button>
       ))}
     </div>
@@ -119,8 +121,6 @@ export function AIGenerateClient({
         if (!response.ok) throw new Error(data.message || 'AI 出题失败');
         router.push(`/practice/case/${data.questionId}`);
       }
-      // On success the router navigates away and this component unmounts;
-      // leaving loading=true is harmless, but reset for robustness.
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'AI 出题失败');
       setLoading(false);
@@ -136,24 +136,20 @@ export function AIGenerateClient({
   }
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8 md:space-y-8">
-      <section className="rounded-[1.5rem] bg-gradient-to-br from-softYellow via-white to-softRose p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div>
-            <p className="mb-3 text-sm font-black text-primary">AI Question Studio</p>
-            <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">AI 智能出题</h1>
-            <p className="mt-3 font-semibold text-muted">
-              按知识点定制选择题，或让 AI 生成下午案例分析题。
-            </p>
-          </div>
-          <Sparkles className="h-16 w-16 text-primary" />
-        </div>
+    <main className="space-y-6">
+      <section className="border-b border-hairline pb-6">
+        <p className="geist-eyebrow">AI QUESTION STUDIO</p>
+        <h1 className="geist-heading-lg mt-2">AI 智能出题</h1>
+        <p className="geist-body-md mt-2">
+          按知识点定制系统分析师选择题，或生成贴近考纲的下午案例分析题。
+        </p>
       </section>
 
-      <Card className="p-5 hover:translate-y-0 sm:p-7">
-        <div className="mb-6 grid gap-3 sm:flex sm:flex-wrap">
+      <Card className="p-6">
+        <div className="mb-6 flex flex-wrap gap-2 border-b border-hairline pb-4">
           <Button
             type="button"
+            size="sm"
             variant={tab === 'choice' ? 'default' : 'secondary'}
             onClick={() => setTab('choice')}
           >
@@ -161,29 +157,31 @@ export function AIGenerateClient({
           </Button>
           <Button
             type="button"
+            size="sm"
             variant={tab === 'case' ? 'default' : 'secondary'}
             onClick={() => setTab('case')}
           >
             案例分析题
           </Button>
-          <Button type="button" variant="secondary" onClick={useWeakMode}>
-            <Bot className="h-4 w-4" />
+          <Button type="button" size="sm" variant="secondary" onClick={useWeakMode}>
+            <Bot className="h-3.5 w-3.5" />
             薄弱强化
           </Button>
         </div>
+
         {tab === 'choice' ? (
           <div className="grid gap-6 lg:grid-cols-2">
             <div>
-              <p className="mb-3 font-black text-navy">知识点范围</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="geist-label-sm mb-3">知识点范围</p>
+              <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => setSelectedIds([])}
                   className={cn(
-                    'rounded-full px-4 py-2 text-sm font-black',
+                    'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                     selectedIds.length === 0
-                      ? 'bg-primary text-white'
-                      : 'bg-primary-soft text-primary'
+                      ? 'border-ink bg-ink text-on-primary'
+                      : 'border-hairline bg-canvas text-body hover:border-[#d4d4d4] hover:text-ink'
                   )}
                 >
                   全部
@@ -194,10 +192,10 @@ export function AIGenerateClient({
                     type="button"
                     onClick={() => toggleId(kp.id)}
                     className={cn(
-                      'rounded-full px-4 py-2 text-sm font-black',
+                      'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                       selectedIds.includes(kp.id)
-                        ? 'bg-primary text-white'
-                        : 'bg-white text-navy shadow-sm'
+                        ? 'border-ink bg-ink text-on-primary'
+                        : 'border-hairline bg-canvas-elevated text-body hover:border-[#d4d4d4] hover:text-ink'
                     )}
                   >
                     {kp.name}
@@ -207,81 +205,84 @@ export function AIGenerateClient({
             </div>
             <div className="space-y-5">
               <div>
-                <p className="mb-2 font-black text-navy">难度等级</p>
+                <p className="geist-label-sm mb-2">难度等级（1-5）</p>
                 {stars(difficulty, setDifficulty)}
               </div>
-              <label className="block font-black text-navy">
-                生成数量
+              <div className="space-y-1.5">
+                <span className="geist-label-sm block">生成数量</span>
                 <OSESelect
                   value={String(count)}
-                  options={counts.map((item) => ({ value: String(item), label: `${item}题` }))}
-                  triggerClassName="mt-2"
+                  options={counts.map((item) => ({ value: String(item), label: `${item} 题` }))}
                   onChange={(nextValue) => setCount(Number(nextValue))}
                 />
-              </label>
+              </div>
             </div>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
-            <label className="block font-black text-navy">
-              题型方向
+            <div className="space-y-1.5">
+              <span className="geist-label-sm block">题型方向</span>
               <OSESelect
                 value={caseType}
                 options={caseTypes.map((item) => ({ value: item, label: item }))}
-                triggerClassName="mt-2"
                 onChange={setCaseType}
               />
-            </label>
+            </div>
             <div>
-              <p className="mb-2 font-black text-navy">难度等级</p>
+              <p className="geist-label-sm mb-2">难度等级（1-5）</p>
               {stars(difficulty, setDifficulty)}
             </div>
           </div>
         )}
+
         {error ? (
-          <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+          <p className="mt-5 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-sm text-error">
             {error}
           </p>
         ) : null}
+
         {loading ? (
-          <div className="mt-6 rounded-3xl bg-softYellow p-6 text-center">
-            <PencilLine className="mx-auto h-10 w-10 animate-bounce text-primary" />
-            <p className="mt-3 text-xl font-black text-navy">AI 正在出题...</p>
-            <p className="mt-1 font-semibold text-muted">正在贴近真题风格生成内容，请稍等。</p>
+          <div className="mt-6 rounded-[12px] border border-hairline bg-canvas p-6 text-center">
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-ink" />
+            <p className="mt-3 text-base font-semibold text-ink">AI 正在出题...</p>
+            <p className="geist-body-sm mt-1">正在贴近真题风格生成题目与解析，请稍候。</p>
           </div>
         ) : (
           <Button
             type="button"
-            size="lg"
-            className="mt-7 w-full sm:w-auto"
+            className="mt-6 w-full sm:w-auto"
             onClick={generate}
             disabled={!aiStatus.configured}
             title={!aiStatus.configured ? 'AI 未配置，请先在个人中心填入 API Key' : undefined}
           >
-            <Sparkles className="h-5 w-5" />
+            <Sparkles className="h-4 w-4" />
             开始出题
           </Button>
         )}
+
         {!aiStatus.configured ? (
-          <p className="mt-4 rounded-2xl bg-primary-soft px-4 py-3 text-sm font-bold text-primary">
-            AI 未配置。请前往个人中心或设置环境变量以启用 AI 出题。
+          <p className="mt-4 rounded-[6px] border border-hairline bg-hairline-soft/60 px-3.5 py-2.5 text-xs text-body">
+            AI 未配置。请前往个人中心填入 API Key 或设置环境变量以启用 AI 出题。
           </p>
         ) : null}
       </Card>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-black text-navy sm:text-3xl">出题历史</h2>
+        <div>
+          <p className="geist-eyebrow">GENERATION LOG</p>
+          <h2 className="geist-heading-md mt-1">出题历史</h2>
+        </div>
         {history.length ? (
           <div className="grid gap-4 md:grid-cols-2">
             {history.map((item) => (
-              <Card key={item.id} className="p-5 hover:translate-y-0">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <Card key={item.id} className="p-5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <p className="font-black text-navy">
+                    <p className="text-sm font-semibold text-ink">
                       {item.type === 'CASE_ANALYSIS' ? '案例分析题' : '选择题'} ·{' '}
                       {item.knowledgePointNames}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-muted">
+                    <p className="geist-body-sm mt-1 font-mono">
                       {new Intl.DateTimeFormat('zh-CN', {
                         dateStyle: 'medium',
                         timeStyle: 'short',
@@ -292,6 +293,7 @@ export function AIGenerateClient({
                   <Button
                     type="button"
                     variant="secondary"
+                    size="sm"
                     onClick={() => rerun(item)}
                     className="w-full sm:w-auto"
                   >
@@ -302,7 +304,7 @@ export function AIGenerateClient({
             ))}
           </div>
         ) : (
-          <Card className="p-6 text-center font-semibold text-muted hover:translate-y-0">
+          <Card className="p-6 text-center text-sm text-mute">
             还没有 AI 出题记录，先生成一组试试看。
           </Card>
         )}

@@ -61,41 +61,42 @@ export function AIExplainButton({
   }
 
   return (
-    <div className="mt-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
           variant="secondary"
+          size="sm"
           onClick={explain}
           disabled={!status.configured || loading}
           title={!status.configured ? '请先配置文本 AI，生图 AI 不会启用文字讲解' : undefined}
         >
           {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : (
-            <Lightbulb className="h-4 w-4" />
+            <Lightbulb className="h-3.5 w-3.5" />
           )}
           {loading ? 'AI 正在思考...' : status.configured ? 'AI 深度讲解' : '未配置文本 AI'}
         </Button>
         {!status.configured ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" size="sm">
             <Link href="/profile">去配置</Link>
           </Button>
         ) : null}
       </div>
       {!status.configured ? (
-        <p className="mt-3 rounded-2xl bg-softYellow px-4 py-3 text-sm font-bold text-muted">
+        <p className="mt-3 rounded-[6px] border border-hairline bg-hairline-soft/60 px-3.5 py-2.5 text-xs text-body">
           AI 深度讲解需要配置文本 AI；生图 AI 只用于错题讲解图。
         </p>
       ) : null}
       {error ? (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+        <p className="mt-3 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-xs text-error">
           {error}
         </p>
       ) : null}
       {content ? (
-        <Card className="mt-4 bg-softYellow/60 p-5 hover:translate-y-0">
-          <div className="mb-4 flex justify-end">
+        <Card className="mt-4 bg-canvas-elevated p-5">
+          <div className="mb-3 flex justify-end">
             <ContinueAIChatButton
               title="AI 深度讲解"
               messages={[

@@ -181,21 +181,22 @@ export function AIWrongNoteImageButton({
     .map((value) => Number.parseInt(value, 10) || 1024);
 
   return (
-    <div className="mt-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
+          size="sm"
           variant={completed ? 'secondary' : 'default'}
           onClick={() => generate(Boolean(completed || generation?.status === 'FAILED'))}
           disabled={disabled}
           title={!configured ? message || '请先配置文本 AI 和生图供应商' : undefined}
         >
           {submitting || loading || active ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : completed || generation?.status === 'FAILED' ? (
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw className="h-3.5 w-3.5" />
           ) : (
-            <ImageIcon className="h-4 w-4" />
+            <ImageIcon className="h-3.5 w-3.5" />
           )}
           {loading
             ? '加载讲解图...'
@@ -212,12 +213,12 @@ export function AIWrongNoteImageButton({
                       : '生成讲解图'}
         </Button>
         {completed ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" size="sm">
             <a
               href={completedImageUrl ?? undefined}
               download={`wrong-note-${wrongNoteId}.${completedGeneration?.imageOutputFormat ?? 'webp'}`}
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-3.5 w-3.5" />
               下载图片
             </a>
           </Button>
@@ -225,10 +226,10 @@ export function AIWrongNoteImageButton({
         {generation?.status ? (
           <span
             className={cn(
-              'rounded-full px-3 py-1 text-xs font-black',
-              generation.status === 'COMPLETED' && 'bg-green-100 text-green-700',
-              active && 'bg-amber-100 text-amber-700',
-              generation.status === 'FAILED' && 'bg-red-100 text-red-600'
+              'rounded-full border px-2.5 py-0.5 text-xs font-medium',
+              generation.status === 'COMPLETED' && 'border-link/25 bg-link-soft/45 text-link-deep',
+              active && 'border-warning/35 bg-warning-soft text-warning-deep',
+              generation.status === 'FAILED' && 'border-error/25 bg-error-soft text-error'
             )}
           >
             {statusLabel(generation.status)}
@@ -237,23 +238,23 @@ export function AIWrongNoteImageButton({
       </div>
 
       {statusMessage ? (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+        <p className="mt-3 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-xs text-error">
           {statusMessage}
         </p>
       ) : null}
 
       {completed ? (
-        <Card className="mt-4 overflow-hidden bg-white p-3 hover:translate-y-0">
+        <Card className="mt-4 overflow-hidden bg-canvas-elevated p-3">
           <Image
             src={completedImageUrl ?? ''}
             alt="错题讲解图"
             width={imageWidth}
             height={imageHeight}
             unoptimized
-            className="w-full rounded-2xl border border-orange-100 bg-white"
+            className="w-full rounded-[8px] border border-hairline bg-canvas-elevated"
           />
           {completedMeta ? (
-            <p className="mt-3 text-xs font-bold text-muted">{completedMeta}</p>
+            <p className="mt-2.5 font-mono text-[11px] text-mute">{completedMeta}</p>
           ) : null}
         </Card>
       ) : null}

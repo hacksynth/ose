@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { isTauri } from '@/lib/tauri';
 import { Button } from '@/components/ui/button';
@@ -15,19 +15,16 @@ export function LandingActions() {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <Button asChild size="lg">
+    <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+      <Button asChild variant="pill" size="lg" className="w-full sm:w-auto">
         <Link href="/register">
           开始备考
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </Button>
       {!tauri ? (
-        <Button asChild variant="secondary" size="lg">
-          <a href="#features">
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            查看功能
-          </a>
+        <Button asChild variant="pillSecondary" size="lg" className="w-full sm:w-auto">
+          <a href="#features">了解功能</a>
         </Button>
       ) : null}
     </div>

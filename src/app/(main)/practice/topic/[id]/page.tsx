@@ -34,22 +34,29 @@ export default async function TopicPracticePage({ params }: { params: Promise<{ 
   });
 
   const history: Map<string, QuestionHistoryEntry> = userId
-    ? await getQuestionHistory(userId, questions.map((q) => q.id))
+    ? await getQuestionHistory(
+        userId,
+        questions.map((q) => q.id)
+      )
     : new Map();
 
   return (
-    <main className="mx-auto mt-6 max-w-6xl space-y-6 md:mt-8">
-      <Button asChild variant="secondary">
-        <Link href="/practice">
-          <ArrowLeft className="h-4 w-4" />
-          返回练习入口
-        </Link>
-      </Button>
-      <Card className="p-5 sm:p-8">
-        <p className="mb-3 text-sm font-black text-primary">Topic Practice</p>
-        <h1 className="text-3xl font-black text-navy sm:text-4xl">{topic.name}</h1>
-        <p className="mt-3 font-semibold text-muted">
-          共 {questions.length} 道题，覆盖 {topic.children.length || 1} 个子知识点。
+    <main className="mx-auto max-w-5xl space-y-6">
+      <div>
+        <Button asChild variant="secondary" size="sm">
+          <Link href="/practice">
+            <ArrowLeft className="h-4 w-4" />
+            返回练习中心
+          </Link>
+        </Button>
+      </div>
+      <Card className="p-6 sm:p-8">
+        <p className="geist-eyebrow">TOPIC PRACTICE</p>
+        <h1 className="geist-heading-lg mt-2">{topic.name}</h1>
+        <p className="geist-body-md mt-2">
+          共 <span className="font-mono font-medium text-ink">{questions.length}</span> 道题，覆盖{' '}
+          <span className="font-mono font-medium text-ink">{topic.children.length || 1}</span>{' '}
+          个子知识点。
         </p>
         <div className="mt-6">
           <StartPracticeButton
@@ -59,38 +66,40 @@ export default async function TopicPracticePage({ params }: { params: Promise<{ 
           </StartPracticeButton>
         </div>
       </Card>
-      <div className="grid gap-4">
+      <div className="space-y-3">
         {questions.map((question) => {
           const h = history.get(question.id);
           return (
-            <Card key={question.id} className="p-5 hover:translate-y-0">
-              <div className="flex flex-wrap items-start justify-between gap-4">
+            <Card key={question.id} className="p-5">
+              <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-black text-muted">
-                      2023 上午 · 第 {question.questionNumber} 题 ·{' '}
+                    <p className="font-mono text-xs text-mute">
+                      第 {question.questionNumber} 题 ·{' '}
                       {question.knowledgePoint.parent?.name ?? question.knowledgePoint.name} /{' '}
                       {question.knowledgePoint.name}
                     </p>
                     {h ? (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                        className={`rounded-full border px-2 py-0.5 text-xs font-medium ${
                           h.lastIsCorrect
-                            ? 'bg-green-50 text-green-700'
-                            : 'bg-red-50 text-red-600'
+                            ? 'border-link/25 bg-link-soft/50 text-link-deep'
+                            : 'border-error/25 bg-error-soft text-error'
                         }`}
                       >
-                        做过 {h.attempts} 次 · 上次 {h.lastIsCorrect ? '✓' : '✗'}
+                        做过 {h.attempts} 次 · 上次 {h.lastIsCorrect ? '正确' : '错误'}
                       </span>
                     ) : (
-                      <span className="rounded-full bg-muted/10 px-2 py-0.5 text-xs font-bold text-muted">
+                      <span className="rounded-full border border-hairline bg-canvas px-2 py-0.5 text-xs text-mute">
                         未做过
                       </span>
                     )}
                   </div>
-                  <h2 className="text-lg font-black leading-relaxed text-navy">{question.content}</h2>
+                  <h2 className="text-base font-medium leading-relaxed text-ink">
+                    {question.content}
+                  </h2>
                 </div>
-                <FileQuestion className="h-7 w-7 shrink-0 text-primary" />
+                <FileQuestion className="h-4 w-4 shrink-0 text-mute" />
               </div>
             </Card>
           );

@@ -68,38 +68,52 @@ export default async function ExamResultPage({
     ])
   );
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <Card className="bg-white/90 p-5 sm:p-8">
-        <p className="mb-3 text-sm font-black text-primary">成绩报告</p>
-        <h1 className="text-3xl font-black text-navy sm:text-4xl">{attempt.exam.title}</h1>
+    <main className="space-y-6">
+      <Card className="p-6 sm:p-8">
+        <p className="geist-eyebrow">EXAM REPORT</p>
+        <h1 className="geist-heading-lg mt-2">{attempt.exam.title}</h1>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-3xl bg-softYellow p-6">
-            <p className="font-black text-muted">总分</p>
-            <p className="mt-2 text-4xl font-black text-navy sm:text-5xl">
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">TOTAL SCORE</p>
+            <p className="mt-3 font-mono text-3xl font-semibold text-ink">
               {attempt.totalScore ?? 0}
-              <span className="text-xl">/{attempt.exam.totalScore}</span>
+              <span className="text-base font-normal text-mute">/{attempt.exam.totalScore}</span>
             </p>
+            <p className="geist-body-sm mt-1">总分</p>
           </div>
-          <div className={pass ? 'rounded-3xl bg-softGreen p-6' : 'rounded-3xl bg-softRose p-6'}>
-            <p className="font-black text-muted">状态</p>
-            <p className="mt-2 text-3xl font-black text-navy">{pass ? '通过' : '未通过'}</p>
-            <p className="mt-2 text-sm font-black text-muted">及格线 {passScore} 分</p>
+          <div
+            className={`rounded-[12px] border p-5 ${
+              pass ? 'border-link/25 bg-link-soft/35' : 'border-error/25 bg-error-soft'
+            }`}
+          >
+            <p className="geist-eyebrow">STATUS</p>
+            <p className={`mt-3 text-2xl font-semibold ${pass ? 'text-link-deep' : 'text-error'}`}>
+              {pass ? '通过' : '未通过'}
+            </p>
+            <p className="geist-body-sm mt-1 font-mono">及格线 {passScore} 分</p>
           </div>
-          <div className="rounded-3xl bg-softBlue p-6">
-            <p className="font-black text-muted">选择题</p>
-            <p className="mt-2 text-4xl font-black text-navy">{attempt.choiceScore ?? 0}</p>
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">CHOICE</p>
+            <p className="mt-3 font-mono text-3xl font-semibold text-ink">
+              {attempt.choiceScore ?? 0}
+            </p>
+            <p className="geist-body-sm mt-1">选择题得分</p>
           </div>
-          <div className="rounded-3xl bg-[#E9D5FF] p-6">
-            <p className="font-black text-muted">案例题</p>
-            <p className="mt-2 text-4xl font-black text-navy">{attempt.caseScore ?? 0}</p>
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">CASE STUDY</p>
+            <p className="mt-3 font-mono text-3xl font-semibold text-ink">
+              {attempt.caseScore ?? 0}
+            </p>
+            <p className="geist-body-sm mt-1">案例题得分</p>
           </div>
         </div>
         {diff !== null ? (
-          <p className="mt-5 font-black text-primary">
-            比上次{diff >= 0 ? '提高' : '降低'}了 {Math.abs(diff)} 分
+          <p className="mt-5 text-sm font-medium text-ink">
+            较上次{diff >= 0 ? '提高' : '降低'}了{' '}
+            <span className="font-mono text-link">{Math.abs(diff)}</span> 分
           </p>
         ) : null}
-        <div className="mt-6 grid gap-3 sm:flex">
+        <div className="mt-6 flex flex-wrap gap-2.5">
           <Button asChild className="w-full sm:w-auto">
             <Link href="/wrong-notes">查看错题</Link>
           </Button>
@@ -108,7 +122,8 @@ export default async function ExamResultPage({
           </Button>
         </div>
       </Card>
-      <div className="space-y-4">
+
+      <div className="space-y-3">
         {attempt.exam.questions.map((examQuestion) => {
           const answer = attempt.answers.find(
             (item) => item.questionId === examQuestion.questionId
@@ -118,54 +133,63 @@ export default async function ExamResultPage({
           return (
             <details key={examQuestion.id} className="ose-card p-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
-                <h2 className="font-black text-navy">
-                  第 {examQuestion.orderNumber} 题 · {q.content}
+                <h2 className="text-base font-medium leading-relaxed text-ink">
+                  <span className="mr-2 font-mono text-xs text-mute">
+                    #{examQuestion.orderNumber}
+                  </span>
+                  {q.content}
                 </h2>
                 {q.type === 'CHOICE' ? (
                   answer?.isCorrect ? (
-                    <CheckCircle2 className="h-6 w-6 text-green-600" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-link" />
                   ) : (
-                    <XCircle className="h-6 w-6 text-red-500" />
+                    <XCircle className="h-5 w-5 shrink-0 text-error" />
                   )
                 ) : (
-                  <span className="rounded-full bg-primary-soft px-3 py-1 font-black text-primary">
+                  <span className="shrink-0 rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
                     {answer?.score ?? 0} 分
                   </span>
                 )}
               </summary>
               {q.type === 'CHOICE' ? (
-                <div className="mt-4 space-y-2">
-                  <p className="font-semibold text-muted">
+                <div className="mt-4 space-y-2 border-t border-hairline pt-4 text-sm">
+                  <p className="text-body">
                     你的答案：
-                    {q.options.find((o) => o.id === answer?.selectedOptionId)?.label ?? '未答'}
+                    <span className="font-mono font-medium text-ink">
+                      {q.options.find((o) => o.id === answer?.selectedOptionId)?.label ?? '未答'}
+                    </span>
                   </p>
-                  <p className="font-semibold text-green-700">
+                  <p className="font-medium text-link-deep">
                     正确答案：{correctOption?.label}. {correctOption?.content}
                   </p>
-                  <p className="font-semibold leading-7 text-muted">解析：{q.explanation}</p>
+                  <p className="leading-relaxed text-body">解析：{q.explanation}</p>
                 </div>
               ) : (
-                <div className="mt-4 space-y-4">
+                <div className="mt-4 space-y-4 border-t border-hairline pt-4">
                   <CaseFigures figures={q.caseScenario?.figures} />
                   {q.caseScenario?.subQuestions.map((sub) => {
                     const caseMap = (answer?.caseAnswers ?? {}) as Record<string, string>;
                     const grade = caseGradeBySubId.get(sub.id);
                     const subScore = grade?.score ?? 0;
                     return (
-                      <div key={sub.id} className="rounded-3xl bg-white p-4 shadow-sm">
-                        <p className="font-black text-navy">
-                          （{sub.subNumber}）{sub.content} · {subScore}/{sub.score}分
+                      <div
+                        key={sub.id}
+                        className="rounded-[12px] border border-hairline bg-canvas p-4 text-sm"
+                      >
+                        <p className="font-medium text-ink">
+                          （{sub.subNumber}）{sub.content}{' '}
+                          <span className="font-mono text-xs text-mute">
+                            · {subScore}/{sub.score}分
+                          </span>
                         </p>
-                        <p className="mt-2 font-semibold text-muted">
-                          你的答案：{caseMap[sub.id] || '未答'}
-                        </p>
-                        <p className="mt-2 font-semibold text-green-700">
+                        <p className="mt-2 text-body">你的答案：{caseMap[sub.id] || '未答'}</p>
+                        <p className="mt-2 font-medium text-link-deep">
                           参考答案：{sub.referenceAnswer}
                         </p>
                         {grade?.feedback ? (
-                          <p className="mt-2 font-semibold text-muted">批改：{grade.feedback}</p>
+                          <p className="mt-2 text-body">批改：{grade.feedback}</p>
                         ) : null}
-                        <p className="mt-2 font-semibold text-muted">解析：{sub.explanation}</p>
+                        <p className="mt-2 text-mute">解析：{sub.explanation}</p>
                       </div>
                     );
                   })}

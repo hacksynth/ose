@@ -4,21 +4,26 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex min-w-0 items-center justify-center gap-2 rounded-2xl text-center text-sm font-extrabold leading-tight transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+  'inline-flex min-w-0 cursor-pointer items-center justify-center gap-2 rounded-[6px] text-center text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-white shadow-soft hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-primary-dark',
-        secondary: 'bg-white text-navy shadow-soft hover:-translate-y-0.5 hover:bg-primary-soft',
-        ghost: 'text-navy hover:bg-primary-soft',
-        muted: 'bg-gray-100 text-muted cursor-not-allowed',
+        default: 'bg-ink text-on-primary hover:bg-[#2e2e2e]',
+        secondary: 'border border-hairline bg-canvas-elevated text-ink hover:bg-hairline-soft',
+        ghost: 'text-body hover:bg-hairline-soft hover:text-ink',
+        destructive:
+          'border border-error/25 bg-canvas-elevated text-error hover:border-error/40 hover:bg-error-soft',
+        muted: 'cursor-not-allowed border border-hairline bg-hairline-soft text-mute',
+        pill: 'rounded-full bg-ink text-on-primary text-base hover:bg-[#2e2e2e]',
+        pillSecondary:
+          'rounded-full border border-hairline bg-canvas-elevated text-ink text-base hover:bg-hairline-soft',
       },
       size: {
-        default: 'min-h-12 px-5 py-3',
-        sm: 'min-h-10 px-4 py-2',
-        lg: 'min-h-14 px-7 py-3 text-base',
-        icon: 'h-11 w-11 shrink-0 p-0',
+        default: 'h-10 px-4',
+        sm: 'h-8 px-3 text-[13px]',
+        lg: 'h-11 px-5 text-base',
+        icon: 'h-9 w-9 shrink-0 p-0',
+        iconCircle: 'h-9 w-9 shrink-0 rounded-full p-0',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },

@@ -35,33 +35,37 @@ export default async function KnowledgeDetailPage({ params }: { params: Promise<
   const choices = questions.filter((q) => q.type === 'CHOICE');
   const cases = questions.filter((q) => q.type === 'CASE_ANALYSIS');
   const accuracy = answerTotal ? Math.round((answerCorrect / answerTotal) * 100) : 0;
+
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <Button asChild variant="secondary">
-        <Link href="/knowledge">
-          <ArrowLeft className="h-4 w-4" />
-          返回知识点
-        </Link>
-      </Button>
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <p className="mb-3 text-sm font-black text-primary">{topic.parent?.name ?? '一级知识点'}</p>
-        <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">{topic.name}</h1>
-        <p className="mt-3 font-semibold text-muted">
-          {topic.description ?? '软考软件设计师核心考点'}
-        </p>
+    <main className="space-y-6">
+      <div>
+        <Button asChild variant="secondary" size="sm">
+          <Link href="/knowledge">
+            <ArrowLeft className="h-4 w-4" />
+            返回知识点
+          </Link>
+        </Button>
+      </div>
+      <Card className="p-6 sm:p-8">
+        <p className="geist-eyebrow">{topic.parent?.name ?? '一级知识点'}</p>
+        <h1 className="geist-heading-lg mt-2">{topic.name}</h1>
+        <p className="geist-body-md mt-2">{topic.description ?? '软考系统分析师核心考点'}</p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <Card className="bg-softYellow p-5">
-            <p className="font-black text-muted">做题数</p>
-            <p className="mt-2 text-4xl font-black">{answerTotal}</p>
-          </Card>
-          <Card className="bg-softBlue p-5">
-            <p className="font-black text-muted">正确率</p>
-            <p className="mt-2 text-4xl font-black">{accuracy}%</p>
-          </Card>
-          <Card className="bg-softRose p-5">
-            <p className="font-black text-muted">错题数</p>
-            <p className="mt-2 text-4xl font-black">{wrongCount}</p>
-          </Card>
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">ANSWERED</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-ink">{answerTotal}</p>
+            <p className="geist-body-sm mt-1">做题数</p>
+          </div>
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">ACCURACY</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-ink">{accuracy}%</p>
+            <p className="geist-body-sm mt-1">正确率</p>
+          </div>
+          <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+            <p className="geist-eyebrow">WRONG NOTES</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-ink">{wrongCount}</p>
+            <p className="geist-body-sm mt-1">错题数</p>
+          </div>
         </div>
         <div className="mt-6">
           <StartPracticeButton
@@ -71,42 +75,44 @@ export default async function KnowledgeDetailPage({ params }: { params: Promise<
             练习本知识点
           </StartPracticeButton>
         </div>
-      </section>
-      <section className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-6 hover:translate-y-0">
-          <h2 className="mb-5 flex items-center gap-2 text-2xl font-black text-navy">
-            <BookOpenCheck className="h-6 w-6 text-primary" />
+      </Card>
+      <section className="grid gap-4 lg:grid-cols-2">
+        <Card className="p-6">
+          <h2 className="geist-heading-md mb-4 flex items-center gap-2">
+            <BookOpenCheck className="h-4 w-4 text-mute" />
             选择题
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {choices.map((q) => (
               <Link
                 key={q.id}
                 href={`/practice/topic/${id}`}
-                className="block rounded-2xl bg-warm p-4 font-bold text-navy hover:bg-primary-soft"
+                className="block rounded-[8px] border border-hairline bg-canvas p-3.5 text-sm text-ink transition-colors hover:border-[#d4d4d4] hover:bg-canvas-elevated"
               >
-                2023 上午 第 {q.questionNumber} 题 · {q.content}
+                <span className="mr-2 font-mono text-xs text-mute">#{q.questionNumber}</span>
+                {q.content}
               </Link>
             ))}
-            {!choices.length ? <p className="font-semibold text-muted">暂无选择题</p> : null}
+            {!choices.length ? <p className="geist-body-md">暂无选择题</p> : null}
           </div>
         </Card>
-        <Card className="p-6 hover:translate-y-0">
-          <h2 className="mb-5 flex items-center gap-2 text-2xl font-black text-navy">
-            <ClipboardPenLine className="h-6 w-6 text-primary" />
+        <Card className="p-6">
+          <h2 className="geist-heading-md mb-4 flex items-center gap-2">
+            <ClipboardPenLine className="h-4 w-4 text-mute" />
             案例分析题
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {cases.map((q) => (
               <Link
                 key={q.id}
                 href={`/practice/case/${q.id}`}
-                className="block rounded-2xl bg-warm p-4 font-bold text-navy hover:bg-primary-soft"
+                className="block rounded-[8px] border border-hairline bg-canvas p-3.5 text-sm text-ink transition-colors hover:border-[#d4d4d4] hover:bg-canvas-elevated"
               >
-                2023 下午 第 {q.questionNumber} 题 · {q.content}
+                <span className="mr-2 font-mono text-xs text-mute">#{q.questionNumber}</span>
+                {q.content}
               </Link>
             ))}
-            {!cases.length ? <p className="font-semibold text-muted">暂无案例题</p> : null}
+            {!cases.length ? <p className="geist-body-md">暂无案例题</p> : null}
           </div>
         </Card>
       </section>

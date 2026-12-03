@@ -33,60 +33,74 @@ export default async function ExamPage() {
       : null,
   ]);
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <main className="space-y-6">
+      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end">
+        <div>
+          <p className="geist-eyebrow">MOCK EXAM</p>
+          <h1 className="geist-heading-lg mt-2">模拟考试</h1>
+          <p className="geist-body-md mt-2">按真实考试节奏完成整套训练，交卷后统一判分。</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <GenerateExamButton />
+          <Button asChild variant="secondary">
+            <Link href="/exam/history">
+              <History className="h-4 w-4" />
+              考试历史
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      {inProgress ? (
+        <Card className="flex flex-col justify-between gap-4 border-warning/40 bg-warning-soft/40 p-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-3 text-sm font-black text-primary">Mock Exam</p>
-            <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">模拟考试</h1>
-            <p className="mt-3 font-semibold text-muted">
-              按真实考试节奏完成整套训练，交卷后统一判分。
+            <p className="geist-eyebrow text-warning-deep">IN PROGRESS</p>
+            <p className="mt-1 text-base font-semibold text-ink">
+              有一场未完成的考试：{inProgress.exam.title}
             </p>
           </div>
-          <div className="grid gap-3 sm:flex">
-            <GenerateExamButton />
-            <Button asChild variant="secondary">
-              <Link href="/exam/history">
-                <History className="h-4 w-4" />
-                考试历史
-              </Link>
-            </Button>
-          </div>
-        </div>
-        {inProgress ? (
-          <div className="mt-6 rounded-3xl bg-softYellow p-5">
-            <p className="font-black text-navy">你有一场未完成的考试：{inProgress.exam.title}</p>
-            <Button asChild className="mt-3">
-              <Link href={`/exam/${inProgress.id}`}>继续考试</Link>
-            </Button>
-          </div>
-        ) : null}
-      </section>
-      <div className="grid gap-5 md:grid-cols-2">
+          <Button asChild>
+            <Link href={`/exam/${inProgress.id}`}>继续考试</Link>
+          </Button>
+        </Card>
+      ) : null}
+
+      <div className="grid gap-4 md:grid-cols-2">
         {exams.map((exam) => {
           const completed = exam.attempts.filter((a) => a.status === 'COMPLETED');
           const bestScore = completed.reduce((max, a) => Math.max(max, a.totalScore ?? 0), 0);
           const last = exam.attempts[0];
           return (
-            <Card key={exam.id} className="p-5 sm:p-7">
-              <FileText className="h-10 w-10 text-primary" />
-              <div className="mt-5 flex flex-wrap gap-2">
-                <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-black text-primary">
-                  {exam.session === 'AM' ? '上午卷' : exam.session === 'PM' ? '下午卷' : '全真卷'}
-                </span>
-                <span className="rounded-full bg-softBlue px-3 py-1 text-xs font-black text-navy">
-                  {exam._count.questions} 题
-                </span>
-                <span className="rounded-full bg-softGreen px-3 py-1 text-xs font-black text-navy">
-                  <Clock3 className="mr-1 inline h-3 w-3" />
-                  {exam.timeLimit} 分钟
-                </span>
+            <Card key={exam.id} className="flex flex-col justify-between p-6">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
+                      {exam.session === 'AM'
+                        ? '上午卷'
+                        : exam.session === 'PM'
+                          ? '下午卷'
+                          : '全真卷'}
+                    </span>
+                    <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-body">
+                      {exam._count.questions} 题
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs text-mute">
+                      <Clock3 className="h-3 w-3" />
+                      {exam.timeLimit} 分钟
+                    </span>
+                  </div>
+                  <FileText className="h-4 w-4 shrink-0 text-mute" />
+                </div>
+                <h2 className="geist-heading-md mt-4">{exam.title}</h2>
+                <p className="geist-body-sm mt-2">
+                  历史最高分：
+                  <span className="font-mono font-medium text-ink">
+                    {bestScore ? `${bestScore}/${exam.totalScore}` : '暂无'}
+                  </span>
+                </p>
               </div>
-              <h2 className="mt-4 text-2xl font-black text-navy">{exam.title}</h2>
-              <p className="mt-2 font-semibold text-muted">
-                历史最高分：{bestScore ? `${bestScore}/${exam.totalScore}` : '暂无'}
-              </p>
-              <div className="mt-6 grid gap-3 sm:flex">
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-hairline pt-4">
                 <ExamActions
                   exam={{
                     id: exam.id,

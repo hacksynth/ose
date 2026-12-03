@@ -102,7 +102,14 @@ export function AISettingsCard() {
   const [testingImage, setTestingImage] = useState(false);
   const [testingVision, setTestingVision] = useState(false);
 
-  const busy = loading || saving || loadingModels || loadingImageModels || testing || testingImage || testingVision;
+  const busy =
+    loading ||
+    saving ||
+    loadingModels ||
+    loadingImageModels ||
+    testing ||
+    testingImage ||
+    testingVision;
   const selectedImageStyle =
     AI_IMAGE_STYLE_OPTIONS.find(
       (option) => option.value === (settings.imageStyle || 'clean_education_card')
@@ -168,7 +175,6 @@ export function AISettingsCard() {
     setModels([]);
     setTestResult(null);
   }, [settings.provider, settings.baseUrl]);
-
 
   useEffect(() => {
     setImageModels([]);
@@ -408,21 +414,26 @@ export function AISettingsCard() {
   }
 
   return (
-    <Card className="p-6 hover:translate-y-0">
-      <p className="text-sm font-black text-primary">AI 设置</p>
-      <h2 className="mt-2 text-2xl font-black text-navy">智能辅助功能</h2>
+    <Card className="p-6">
+      <p className="geist-eyebrow">AI CONFIGURATION</p>
+      <h2 className="geist-heading-md mt-1.5">智能辅助功能设置</h2>
+
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-3xl bg-softBlue p-4">
-          <p className="font-black text-muted">当前供应商</p>
-          <p className="mt-2 text-2xl font-black text-navy">{status.provider ?? '未配置'}</p>
+        <div className="rounded-[10px] border border-hairline bg-canvas p-4">
+          <p className="geist-eyebrow">PROVIDER</p>
+          <p className="mt-2 font-mono text-base font-semibold text-ink">
+            {status.provider ?? '未配置'}
+          </p>
         </div>
-        <div className="rounded-3xl bg-softGreen p-4">
-          <p className="font-black text-muted">当前模型</p>
-          <p className="mt-2 text-lg font-black text-navy">{status.model ?? '未配置'}</p>
+        <div className="rounded-[10px] border border-hairline bg-canvas p-4">
+          <p className="geist-eyebrow">MODEL</p>
+          <p className="mt-2 truncate font-mono text-sm font-medium text-ink">
+            {status.model ?? '未配置'}
+          </p>
         </div>
-        <div className="rounded-3xl bg-softYellow p-4">
-          <p className="font-black text-muted">配置来源</p>
-          <p className="mt-2 text-lg font-black text-navy">
+        <div className="rounded-[10px] border border-hairline bg-canvas p-4">
+          <p className="geist-eyebrow">SOURCE</p>
+          <p className="mt-2 text-sm font-medium text-ink">
             {status.source === 'user'
               ? '个人配置'
               : status.source === 'env'
@@ -431,45 +442,57 @@ export function AISettingsCard() {
           </p>
         </div>
       </div>
+
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-3xl bg-softRose p-4">
-          <p className="font-black text-muted">当前 Endpoint</p>
-          <p className="mt-2 break-all font-bold text-navy">{status.endpoint ?? '未配置'}</p>
+        <div className="rounded-[10px] border border-hairline bg-canvas p-4">
+          <p className="geist-eyebrow">ENDPOINT</p>
+          <p className="mt-2 break-all font-mono text-xs text-body">
+            {status.endpoint ?? '未配置'}
+          </p>
         </div>
-        <div className="rounded-3xl bg-white/70 p-4">
-          <p className="font-black text-muted">视觉能力</p>
+        <div className="rounded-[10px] border border-hairline bg-canvas p-4">
+          <p className="geist-eyebrow">VISION</p>
           <div className="mt-2 flex items-center gap-2">
             {settings.visionSupport === true ? (
-              <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-bold text-green-800">支持视觉</span>
+              <span className="inline-flex items-center rounded-full border border-link/25 bg-link-soft/45 px-2.5 py-0.5 text-xs font-medium text-link-deep">
+                支持视觉
+              </span>
             ) : settings.visionSupport === false ? (
-              <span className="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-700">不支持视觉</span>
+              <span className="inline-flex items-center rounded-full border border-error/25 bg-error-soft px-2.5 py-0.5 text-xs font-medium text-error">
+                不支持视觉
+              </span>
             ) : (
-              <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-bold text-gray-600">未检测</span>
+              <span className="inline-flex items-center rounded-full border border-hairline bg-canvas-elevated px-2.5 py-0.5 text-xs text-mute">
+                未检测
+              </span>
             )}
           </div>
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-4">
-        <div className="rounded-3xl bg-white/70 p-4">
-          <p className="text-sm font-black text-muted">文本 AI</p>
-          <p className="mt-1 text-sm font-bold text-muted">
-            用于聊天、讲解，以及生成讲解图的结构化提示词。
-          </p>
+      <form onSubmit={onSubmit} className="mt-6 space-y-5">
+        <div className="border-t border-hairline pt-5">
+          <p className="geist-label-sm">文本 AI</p>
+          <p className="geist-body-sm mt-0.5">用于聊天、讲解，以及生成讲解图的结构化提示词。</p>
         </div>
+
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-provider">供应商</Label>
             <OSESelect
               value={settings.provider ?? ''}
               options={PROVIDERS}
               disabled={busy}
               onChange={(provider) =>
-                setSettings((prev) => ({ ...prev, provider: provider || null, visionSupport: null }))
+                setSettings((prev) => ({
+                  ...prev,
+                  provider: provider || null,
+                  visionSupport: null,
+                }))
               }
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-model">模型名称</Label>
             <div className="flex gap-2">
               <Input
@@ -477,7 +500,11 @@ export function AISettingsCard() {
                 list="ai-model-options"
                 value={settings.model ?? ''}
                 onChange={(event) =>
-                  setSettings((prev) => ({ ...prev, model: event.target.value, visionSupport: null }))
+                  setSettings((prev) => ({
+                    ...prev,
+                    model: event.target.value,
+                    visionSupport: null,
+                  }))
                 }
                 placeholder="留空使用默认值，例如 gpt-4o-mini"
                 disabled={busy}
@@ -504,10 +531,10 @@ export function AISettingsCard() {
               ))}
             </datalist>
             {models.length ? (
-              <p className="text-xs font-bold text-muted">可从输入框候选中选择，或继续手动输入。</p>
+              <p className="geist-body-sm">可从输入框候选中选择，或继续手动输入。</p>
             ) : null}
           </div>
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="ai-base-url">Base URL（代理或 custom 时填写）</Label>
             <Input
               id="ai-base-url"
@@ -520,11 +547,11 @@ export function AISettingsCard() {
               maxLength={500}
             />
           </div>
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="ai-api-key">
               API Key{' '}
               {settings.hasApiKey ? (
-                <span className="ml-2 text-xs font-bold text-muted">
+                <span className="ml-2 font-mono text-xs font-normal text-mute">
                   已保存：{settings.apiKeyMasked}
                 </span>
               ) : null}
@@ -546,20 +573,21 @@ export function AISettingsCard() {
                 </Button>
               ) : null}
             </div>
-            <p className="text-xs font-bold text-muted">
-              API Key 会明文保存到本地数据库，仅你自己可见。若不想持久化，请改用服务器环境变量。
+            <p className="geist-body-sm">
+              API Key 保存在本地数据库，仅自己可见。若不想持久化，请使用服务器环境变量。
             </p>
           </div>
         </div>
 
-        <div className="rounded-3xl bg-white/70 p-4">
-          <p className="text-sm font-black text-muted">错题讲解图</p>
-          <p className="mt-1 text-sm font-bold text-muted">
+        <div className="border-t border-hairline pt-5">
+          <p className="geist-label-sm">错题讲解图</p>
+          <p className="geist-body-sm mt-0.5">
             使用独立生图供应商生成视觉元素，再由系统排版成复盘卡。
           </p>
         </div>
+
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-provider">生图供应商</Label>
             <OSESelect
               value={settings.imageProvider ?? ''}
@@ -570,7 +598,7 @@ export function AISettingsCard() {
               }
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-model">生图模型名称</Label>
             <div className="flex gap-2">
               <Input
@@ -605,10 +633,10 @@ export function AISettingsCard() {
               ))}
             </datalist>
             {imageModels.length ? (
-              <p className="text-xs font-bold text-muted">可从输入框候选中选择，或继续手动输入。</p>
+              <p className="geist-body-sm">可从输入框候选中选择，或继续手动输入。</p>
             ) : null}
           </div>
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="ai-image-base-url">生图 Base URL（代理或 custom 时填写）</Label>
             <Input
               id="ai-image-base-url"
@@ -621,11 +649,11 @@ export function AISettingsCard() {
               maxLength={500}
             />
           </div>
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="ai-image-api-key">
               生图 API Key{' '}
               {settings.hasImageApiKey ? (
-                <span className="ml-2 text-xs font-bold text-muted">
+                <span className="ml-2 font-mono text-xs font-normal text-mute">
                   已保存：{settings.imageApiKeyMasked}
                 </span>
               ) : null}
@@ -655,7 +683,7 @@ export function AISettingsCard() {
               ) : null}
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-size">图片尺寸</Label>
             <OSESelect
               value={settings.imageSize || '1024x1536'}
@@ -664,7 +692,7 @@ export function AISettingsCard() {
               onChange={(imageSize) => setSettings((prev) => ({ ...prev, imageSize }))}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-quality">图片质量</Label>
             <OSESelect
               value={settings.imageQuality || 'medium'}
@@ -673,7 +701,7 @@ export function AISettingsCard() {
               onChange={(imageQuality) => setSettings((prev) => ({ ...prev, imageQuality }))}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-output-format">输出格式</Label>
             <OSESelect
               value={settings.imageOutputFormat || 'webp'}
@@ -684,7 +712,7 @@ export function AISettingsCard() {
               }
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-style">复盘卡风格</Label>
             <OSESelect
               value={settings.imageStyle || 'clean_education_card'}
@@ -692,7 +720,7 @@ export function AISettingsCard() {
               disabled={busy}
               onChange={(imageStyle) => setSettings((prev) => ({ ...prev, imageStyle }))}
             />
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white">
+            <div className="overflow-hidden rounded-[8px] border border-hairline bg-canvas">
               <Image
                 src={selectedImageStyle.anchorUrl}
                 alt={selectedImageStyle.label}
@@ -702,7 +730,7 @@ export function AISettingsCard() {
               />
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-rate-minute">每分钟生图上限</Label>
             <Input
               id="ai-image-rate-minute"
@@ -719,7 +747,7 @@ export function AISettingsCard() {
               max={1000}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="ai-image-rate-hour">每小时生图上限</Label>
             <Input
               id="ai-image-rate-hour"
@@ -736,7 +764,7 @@ export function AISettingsCard() {
               max={10000}
             />
           </div>
-          <div className="space-y-2 md:col-span-2">
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="ai-image-rate-day">每日生图上限</Label>
             <Input
               id="ai-image-rate-day"
@@ -752,7 +780,7 @@ export function AISettingsCard() {
               min={0}
               max={100000}
             />
-            <p className="text-xs font-bold text-muted">
+            <p className="geist-body-sm">
               设为 0 表示不限制。批量生成讲解图时建议适当调高，实际并发仍由后台队列控制。
             </p>
           </div>
@@ -760,37 +788,41 @@ export function AISettingsCard() {
 
         {message ? (
           <p
-            className={`rounded-2xl px-4 py-3 text-sm font-bold ${message.kind === 'ok' ? 'bg-softGreen text-green-800' : 'bg-red-50 text-red-600'}`}
+            className={`rounded-[6px] border px-3.5 py-2.5 text-sm ${
+              message.kind === 'ok'
+                ? 'border-link/25 bg-link-soft/45 text-link-deep'
+                : 'border-error/25 bg-error-soft text-error'
+            }`}
           >
             {message.text}
           </p>
         ) : null}
 
         {testResult ? (
-          <div className="rounded-3xl bg-softGreen p-4 text-sm font-bold text-green-900">
-            <p className="flex items-center gap-2">
+          <div className="rounded-[10px] border border-link/25 bg-link-soft/35 p-4 text-sm text-link-deep">
+            <p className="flex items-center gap-2 font-medium">
               <CheckCircle2 className="h-4 w-4" />
               文本模型测试通过：{testResult.provider} / {testResult.model}
             </p>
-            <p className="mt-1">
-              耗时：{testResult.latencyMs}ms，响应：{testResult.output || '(空响应)'}
+            <p className="mt-1 font-mono text-xs text-body">
+              耗时：{testResult.latencyMs}ms · 响应：{testResult.output || '(空响应)'}
             </p>
           </div>
         ) : null}
 
         {imageTestResult ? (
-          <div className="rounded-3xl bg-softBlue p-4 text-sm font-bold text-navy">
-            <p className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-green-700" />
+          <div className="rounded-[10px] border border-link/25 bg-link-soft/35 p-4 text-sm text-link-deep">
+            <p className="flex items-center gap-2 font-medium">
+              <CheckCircle2 className="h-4 w-4" />
               生图模型测试通过：{imageTestResult.provider} / {imageTestResult.model}
             </p>
-            <p className="mt-1">
-              耗时：{imageTestResult.latencyMs}ms，响应：{imageTestResult.output || '(空响应)'}
+            <p className="mt-1 font-mono text-xs text-body">
+              耗时：{imageTestResult.latencyMs}ms · 响应：{imageTestResult.output || '(空响应)'}
             </p>
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
           <Button type="submit" disabled={busy}>
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             保存设置
@@ -815,7 +847,13 @@ export function AISettingsCard() {
             )}
             测试生图模型
           </Button>
-          <Button type="button" variant="ghost" onClick={clearConfig} disabled={busy}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={clearConfig}
+            disabled={busy}
+            className="text-mute hover:text-error"
+          >
             <Trash2 className="h-4 w-4" />
             清空个人配置
           </Button>

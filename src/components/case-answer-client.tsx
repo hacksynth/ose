@@ -99,82 +99,82 @@ export function CaseAnswerClient({ question }: { question: CaseQuestion }) {
   }
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl md:mt-8">
-      <div className="space-y-6">
-        <Card className="p-5 hover:translate-y-0 sm:p-7">
-          <p className="mb-3 text-sm font-black text-primary">
-            案例背景 · {question.knowledgePoint.parent?.name ?? question.knowledgePoint.name} /{' '}
-            {question.knowledgePoint.name}
-          </p>
-          <h1 className="text-2xl font-black text-navy sm:text-3xl">{question.content}</h1>
-          <MarkdownRenderer
-            content={question.caseScenario.background}
-            className="mt-6 text-base font-semibold leading-8 text-muted [&_img]:mx-auto [&_img]:my-3 [&_img]:rounded-2xl"
-          />
-          <CaseFigures figures={question.caseScenario.figures} />
-        </Card>
-        <form onSubmit={submit} className="space-y-5">
-          {question.caseScenario.subQuestions.map((sub) => {
-            const result = results?.find((item) => item.caseSubQuestionId === sub.id);
-            return (
-              <Card key={sub.id} className="p-5 hover:translate-y-0 sm:p-6">
-                <div className="mb-4 flex items-start justify-between gap-3">
-                  <h2 className="text-xl font-black text-navy">第 {sub.subNumber} 题</h2>
-                  <span className="rounded-full bg-softYellow px-3 py-1 text-sm font-black text-navy">
-                    {sub.score} 分
-                  </span>
-                </div>
-                <MarkdownRenderer
-                  content={sub.content}
-                  className="mb-4 font-bold leading-7 text-navy [&_img]:my-3 [&_img]:rounded-2xl"
-                />
-                {renderInput(sub)}
-                {result ? (
-                  <div className="mt-5 space-y-3">
-                    <div className="rounded-3xl bg-softGreen p-4">
-                      <p className="font-black text-green-800">参考答案</p>
-                      <MarkdownRenderer
-                        content={result.referenceAnswer}
-                        className="mt-2 font-semibold leading-7 text-green-900 [&_img]:my-3 [&_img]:rounded-2xl"
-                      />
-                    </div>
-                    <div className="rounded-3xl bg-white p-4 shadow-soft">
-                      <p className="font-black text-navy">
-                        得分：{result.score}/{result.maxScore}
-                      </p>
-                      <p className="mt-2 font-semibold leading-7 text-muted">{result.feedback}</p>
-                      <p className="mt-2 font-semibold leading-7 text-muted">
-                        解析：{result.explanation}
-                      </p>
-                    </div>
+    <main className="mx-auto max-w-5xl space-y-5">
+      <Card className="p-6 sm:p-8">
+        <p className="geist-eyebrow">
+          CASE BACKGROUND · {question.knowledgePoint.parent?.name ?? question.knowledgePoint.name} /{' '}
+          {question.knowledgePoint.name}
+        </p>
+        <h1 className="geist-heading-lg mt-2">{question.content}</h1>
+        <MarkdownRenderer
+          content={question.caseScenario.background}
+          className="mt-5 text-sm leading-7 text-body sm:text-base [&_img]:mx-auto [&_img]:my-3 [&_img]:rounded-[8px]"
+        />
+        <CaseFigures figures={question.caseScenario.figures} />
+      </Card>
+
+      <form onSubmit={submit} className="space-y-4">
+        {question.caseScenario.subQuestions.map((sub) => {
+          const result = results?.find((item) => item.caseSubQuestionId === sub.id);
+          return (
+            <Card key={sub.id} className="p-6">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-ink">第 {sub.subNumber} 题</h2>
+                <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 font-mono text-xs font-medium text-ink">
+                  {sub.score} 分
+                </span>
+              </div>
+              <MarkdownRenderer
+                content={sub.content}
+                className="mb-4 text-sm font-medium leading-7 text-ink [&_img]:my-3 [&_img]:rounded-[8px]"
+              />
+              {renderInput(sub)}
+              {result ? (
+                <div className="mt-4 space-y-3">
+                  <div className="rounded-[10px] border border-link/25 bg-link-soft/35 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-link-deep">
+                      参考答案
+                    </p>
+                    <MarkdownRenderer
+                      content={result.referenceAnswer}
+                      className="mt-2 text-sm leading-7 text-ink [&_img]:my-3 [&_img]:rounded-[8px]"
+                    />
                   </div>
-                ) : null}
-              </Card>
-            );
-          })}
-          {error ? (
-            <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
-              {error}
-            </p>
-          ) : null}
-          {results ? (
-            <>
-              <Card className="bg-navy p-5 text-white hover:translate-y-0 sm:p-7">
-                <p className="text-sm font-black text-white/60">总得分</p>
-                <p className="mt-2 text-4xl font-black sm:text-5xl">
-                  {totalScore}
-                  <span className="text-xl">/{maxScore} 分</span>
-                </p>
-              </Card>
-              <AIGradeCaseButton caseScenarioId={question.caseScenario.id} userAnswers={answers} />
-            </>
-          ) : (
-            <Button className="w-full" size="lg" disabled={loading}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}提交全部答案
-            </Button>
-          )}
-        </form>
-      </div>
+                  <div className="rounded-[10px] border border-hairline bg-canvas p-4 text-sm">
+                    <p className="font-mono font-semibold text-ink">
+                      得分：{result.score}/{result.maxScore}
+                    </p>
+                    <p className="mt-2 leading-relaxed text-body">{result.feedback}</p>
+                    <p className="mt-2 leading-relaxed text-mute">解析：{result.explanation}</p>
+                  </div>
+                </div>
+              ) : null}
+            </Card>
+          );
+        })}
+        {error ? (
+          <p className="rounded-[6px] border border-error/25 bg-error-soft px-4 py-3 text-sm text-error">
+            {error}
+          </p>
+        ) : null}
+        {results ? (
+          <>
+            <Card className="p-6">
+              <p className="geist-eyebrow">TOTAL SCORE</p>
+              <p className="mt-2 font-mono text-4xl font-semibold tracking-[-0.04em] text-ink">
+                {totalScore}
+                <span className="text-lg font-normal text-mute">/{maxScore} 分</span>
+              </p>
+            </Card>
+            <AIGradeCaseButton caseScenarioId={question.caseScenario.id} userAnswers={answers} />
+          </>
+        ) : (
+          <Button className="w-full" size="lg" disabled={loading}>
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            提交全部答案
+          </Button>
+        )}
+      </form>
     </main>
   );
 }

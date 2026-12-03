@@ -66,7 +66,9 @@ export function StartPracticeButton({
         {children}
       </Button>
       {error ? (
-        <p className="rounded-2xl bg-red-50 px-3 py-2 text-xs font-black text-red-600">{error}</p>
+        <p className="rounded-[6px] border border-error/25 bg-error-soft px-3 py-1.5 text-xs text-error">
+          {error}
+        </p>
       ) : null}
     </div>
   );

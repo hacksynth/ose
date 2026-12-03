@@ -82,12 +82,11 @@ export function AIGradeCaseButton({
   }
 
   return (
-    <div className="mt-6">
+    <div className="mt-5">
       <Button
         type="button"
         onClick={grade}
         disabled={!status.configured || loading}
-        className="bg-gradient-to-r from-primary to-purple-500"
         title={
           !status.configured ? '请在环境变量中配置 AI 供应商的 API Key 以启用 AI 功能' : undefined
         }
@@ -96,13 +95,23 @@ export function AIGradeCaseButton({
         {loading ? 'AI 阅卷老师正在批改...' : 'AI 智能批改'}
       </Button>
       {error ? (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+        <p className="mt-3 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-sm text-error">
           {error}
         </p>
       ) : null}
       {result ? (
-        <Card className="mt-5 p-5 hover:translate-y-0">
-          <div className="mb-4 flex justify-end">
+        <Card className="mt-5 p-6">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="geist-eyebrow">AI GRADING</p>
+              <h3 className="geist-heading-md mt-1">
+                AI 批改结果：
+                <span className="font-mono">
+                  {result.totalScore}/{result.totalMaxScore}
+                </span>{' '}
+                分
+              </h3>
+            </div>
             <ContinueAIChatButton
               title="AI 智能批改"
               messages={[
@@ -118,26 +127,30 @@ export function AIGradeCaseButton({
               ]}
             />
           </div>
-          <h3 className="text-2xl font-black text-navy">
-            AI 批改结果：{result.totalScore}/{result.totalMaxScore} 分
-          </h3>
-          <div className="mt-5 space-y-4">
+          <div className="mt-4 space-y-3">
             {result.subQuestions.map((item) => (
-              <div key={item.subNumber} className="rounded-3xl bg-white p-4 shadow-sm">
-                <p className="font-black text-navy">
-                  子题 {item.subNumber}：{item.score}/{item.maxScore} 分
+              <div
+                key={item.subNumber}
+                className="rounded-[10px] border border-hairline bg-canvas p-4 text-sm"
+              >
+                <p className="font-semibold text-ink">
+                  子题 {item.subNumber}：
+                  <span className="font-mono">
+                    {item.score}/{item.maxScore}
+                  </span>{' '}
+                  分
                 </p>
-                <p className="mt-2 font-semibold text-muted">{item.feedback}</p>
-                <p className="mt-2 rounded-2xl bg-green-50 p-3 font-semibold text-green-700">
+                <p className="mt-2 leading-relaxed text-body">{item.feedback}</p>
+                <p className="mt-2 rounded-[6px] border border-link/25 bg-link-soft/35 p-3 text-link-deep">
                   做对的部分：{item.correctParts}
                 </p>
-                <p className="mt-2 rounded-2xl bg-orange-50 p-3 font-semibold text-orange-700">
+                <p className="mt-2 rounded-[6px] border border-warning/35 bg-warning-soft/60 p-3 text-warning-deep">
                   遗漏或问题：{item.missingParts}
                 </p>
               </div>
             ))}
           </div>
-          <p className="mt-5 rounded-3xl bg-primary-soft p-4 font-bold text-primary">
+          <p className="mt-4 rounded-[10px] border border-hairline bg-hairline-soft/60 p-4 text-sm font-medium text-ink">
             {result.overallFeedback}
           </p>
           <CaseMethodologyButton caseScenarioId={caseScenarioId} />
