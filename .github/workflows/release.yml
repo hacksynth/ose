@@ -288,6 +288,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Cache Rust
         uses: Swatinem/rust-cache@v2
