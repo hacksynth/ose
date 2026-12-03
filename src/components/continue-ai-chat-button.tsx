@@ -12,8 +12,13 @@ export function ContinueAIChatButton({
   messages: AIChatClientMessage[];
 }) {
   return (
-    <Button type="button" variant="secondary" onClick={() => continueAIChat(title, messages)}>
-      <MessageCircle className="h-4 w-4" />
+    <Button
+      type="button"
+      variant="secondary"
+      size="sm"
+      onClick={() => continueAIChat(title, messages)}
+    >
+      <MessageCircle className="h-3.5 w-3.5" />
       继续对话
     </Button>
   );

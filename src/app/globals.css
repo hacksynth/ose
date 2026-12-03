@@ -3,23 +3,24 @@
 @tailwind utilities;
 
 :root {
-  --background: 33 100% 97%;
-  --foreground: 240 28% 14%;
+  --background: 0 0% 98%;
+  --foreground: 0 0% 9%;
   --card: 0 0% 100%;
-  --card-foreground: 240 28% 14%;
-  --border: 24 60% 90%;
-  --destructive: 0 72% 51%;
+  --card-foreground: 0 0% 9%;
+  --border: 0 0% 92%;
+  --destructive: 0 100% 47%;
 }
 
 * {
-  @apply border-border;
+  @apply border-hairline;
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
-  @apply min-h-screen overflow-x-hidden bg-warm text-navy antialiased;
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  @apply min-h-screen overflow-x-hidden bg-canvas font-sans text-body antialiased;
 }
 
 img,
@@ -31,60 +32,102 @@ svg {
 
 @layer components {
   .ose-page {
-    @apply relative min-h-screen overflow-hidden bg-warm;
+    @apply relative min-h-screen bg-canvas text-body;
   }
 
-  .ose-orb {
-    @apply pointer-events-none absolute rounded-full opacity-60 blur-2xl;
+  .ose-container {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
   }
 
   .ose-card {
-    @apply rounded-[1.25rem] border border-white/70 bg-white/90 shadow-soft backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+    @apply rounded-[12px] border border-hairline bg-canvas-elevated text-ink;
+  }
+
+  .ose-card-interactive {
+    @apply rounded-[12px] border border-hairline bg-canvas-elevated text-ink transition-colors duration-150 hover:border-[#d4d4d4];
+  }
+
+  .ose-card-elevated {
+    @apply rounded-[12px] border border-hairline bg-canvas-elevated text-ink shadow-floating;
+  }
+
+  .ose-panel {
+    @apply rounded-[16px] border border-hairline bg-canvas-elevated text-ink;
+  }
+
+  .ose-well {
+    @apply rounded-[12px] border border-hairline bg-hairline-soft/60 text-body;
   }
 
   .ose-input {
-    @apply rounded-2xl border-orange-100 bg-white px-4 py-3 text-navy shadow-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15;
-  }
-
-  .ose-select {
-    @apply ose-input h-12 w-full cursor-pointer appearance-none pr-11 text-sm font-extrabold;
-    background-image:
-      linear-gradient(45deg, transparent 50%, hsl(19 88% 54%) 50%),
-      linear-gradient(135deg, hsl(19 88% 54%) 50%, transparent 50%);
-    background-position:
-      calc(100% - 22px) 52%,
-      calc(100% - 16px) 52%;
-    background-size:
-      6px 6px,
-      6px 6px;
-    background-repeat: no-repeat;
+    @apply rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-2 text-sm font-normal text-ink outline-none transition-colors placeholder:text-faint focus:border-ink focus:ring-2 focus:ring-link/20;
   }
 
   .ose-date-field {
-    @apply flex h-12 items-center gap-3 rounded-2xl border border-orange-100 bg-white px-4 text-navy shadow-sm transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15;
+    @apply flex h-10 items-center gap-2.5 rounded-[6px] border border-hairline bg-canvas-elevated px-3 text-ink transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-link/20;
   }
 
   .ose-date-field input {
-    @apply h-full min-w-0 flex-1 bg-transparent text-sm font-extrabold outline-none;
+    @apply h-full min-w-0 flex-1 bg-transparent text-sm font-normal outline-none;
+  }
+
+  .geist-display-xl {
+    @apply text-[34px] font-semibold leading-[1.08] tracking-[-0.045em] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px];
+  }
+
+  .geist-heading-lg {
+    @apply text-[24px] font-semibold leading-[1.25] tracking-[-0.035em] text-ink sm:text-[32px] sm:leading-[40px] sm:tracking-[-1.28px];
+  }
+
+  .geist-heading-md {
+    @apply text-[18px] font-semibold leading-[26px] tracking-[-0.02em] text-ink sm:text-[20px] sm:leading-[28px] sm:tracking-[-0.4px];
+  }
+
+  .geist-label-sm {
+    @apply text-[14px] font-medium leading-[20px] tracking-[-0.28px] text-ink;
+  }
+
+  .geist-eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase leading-[16px] tracking-[0.04em] text-mute;
+  }
+
+  .geist-body-lg {
+    @apply text-[16px] font-normal leading-[24px] text-body;
+  }
+
+  .geist-body-md {
+    @apply text-[14px] font-normal leading-[20px] text-body;
+  }
+
+  .geist-body-sm {
+    @apply text-[12px] font-normal leading-[16px] text-mute;
+  }
+
+  .geist-hero-mesh {
+    background-image:
+      radial-gradient(
+        62% 58% at 18% 24%,
+        rgba(0, 223, 216, 0.22) 0%,
+        rgba(0, 124, 240, 0.14) 42%,
+        transparent 74%
+      ),
+      radial-gradient(
+        56% 52% at 52% 16%,
+        rgba(121, 40, 202, 0.18) 0%,
+        rgba(255, 0, 128, 0.13) 45%,
+        transparent 75%
+      ),
+      radial-gradient(
+        52% 54% at 84% 28%,
+        rgba(255, 77, 77, 0.16) 0%,
+        rgba(249, 203, 40, 0.18) 45%,
+        transparent 74%
+      );
   }
 }
 
 @media (max-width: 640px) {
-  .ose-page {
-    padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) max(5rem, env(safe-area-inset-bottom))
-      max(0.75rem, env(safe-area-inset-left));
-  }
-
-  .ose-page main {
-    margin-top: 1rem;
-  }
-
-  .ose-page h1 {
-    font-size: clamp(1.875rem, 9vw, 2.5rem);
-    line-height: 1.12;
-    overflow-wrap: anywhere;
-  }
-
+  .ose-page h1,
   .ose-page h2,
   .ose-page h3,
   .ose-page p,
@@ -93,14 +136,6 @@ svg {
   .ose-page button,
   .ose-page span {
     overflow-wrap: anywhere;
-  }
-
-  .ose-card {
-    border-radius: 1rem;
-  }
-
-  .ose-card:hover {
-    transform: none;
   }
 }
 

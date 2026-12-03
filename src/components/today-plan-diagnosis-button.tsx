@@ -69,16 +69,21 @@ export function TodayPlanDiagnosisButton({
       <Button
         type="button"
         variant="secondary"
+        size="sm"
         onClick={run}
         disabled={loading || !status.configured}
         title={!status.configured ? 'AI 未配置，请先在个人中心填入 API Key' : undefined}
       >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bot className="h-4 w-4" />}
+        {loading ? (
+          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        ) : (
+          <Bot className="h-3.5 w-3.5" />
+        )}
         {loading ? '诊断中...' : '检测今日任务'}
       </Button>
       {content ? (
-        <div className="basis-full rounded-[1.25rem] bg-white/75 p-5 shadow-soft">
-          <div className="mb-4 flex justify-end">
+        <div className="mt-4 basis-full rounded-[12px] border border-hairline bg-canvas p-5">
+          <div className="mb-3 flex justify-end">
             <ContinueAIChatButton
               title="今日任务诊断"
               messages={[

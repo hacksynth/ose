@@ -228,38 +228,40 @@ export function ExamAttemptClient({ attempt }: { attempt: Attempt }) {
   );
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-5">
-      <header className="sticky top-20 z-30 rounded-[1.5rem] bg-white/90 p-4 shadow-soft backdrop-blur md:top-24">
+    <main className="space-y-4">
+      <header className="ose-card sticky top-16 z-30 p-4 shadow-whisper">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-black text-navy">{attempt.exam.title}</h1>
+          <h1 className="text-base font-semibold text-ink">{attempt.exam.title}</h1>
           <div
             className={cn(
-              'text-3xl font-black',
-              remaining <= EXAM_WARN_THRESHOLD_SEC ? 'animate-pulse text-red-600' : 'text-primary'
+              'font-mono text-2xl font-semibold tracking-[-0.03em]',
+              remaining <= EXAM_WARN_THRESHOLD_SEC ? 'animate-pulse text-error' : 'text-ink'
             )}
             aria-live="polite"
             aria-label={`剩余时间 ${mmss(remaining)}`}
           >
             {mmss(remaining)}
           </div>
-          <Button onClick={() => submit(false)} disabled={submitting}>
-            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}交卷
+          <Button onClick={() => submit(false)} disabled={submitting} size="sm">
+            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            交卷
           </Button>
         </div>
         {saveState === 'saving' ? (
-          <p className="mt-2 flex items-center gap-2 text-sm font-bold text-muted">
-            <Loader2 className="h-4 w-4 animate-spin" />
+          <p className="mt-2 flex items-center gap-2 text-xs text-mute">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
             正在保存...
           </p>
         ) : saveState === 'error' ? (
-          <p className="mt-2 flex items-center gap-2 text-sm font-bold text-red-600">
-            <AlertTriangle className="h-4 w-4" />
+          <p className="mt-2 flex items-center gap-2 text-xs text-error">
+            <AlertTriangle className="h-3.5 w-3.5" />
             上次保存失败，已保留本地答案，请检查网络
           </p>
         ) : null}
       </header>
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="lg:sticky lg:top-44 lg:self-start">
+
+      <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+        <aside className="lg:sticky lg:top-36 lg:self-start">
           <AnswerCard
             questions={attempt.exam.questions}
             answers={answers}
@@ -268,15 +270,16 @@ export function ExamAttemptClient({ attempt }: { attempt: Attempt }) {
             answeredCount={answeredCount}
           />
         </aside>
-        <Card className="p-5 hover:translate-y-0 sm:p-7">
-          <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <h2 className="text-2xl font-black text-navy">第 {question.orderNumber} 题</h2>
+        <Card className="p-6">
+          <div className="mb-5 flex flex-col items-start justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-center">
+            <h2 className="geist-heading-md">第 {question.orderNumber} 题</h2>
             <Button
               variant="secondary"
+              size="sm"
               onClick={toggleMark}
               aria-pressed={Boolean(currentAnswer?.marked)}
             >
-              <Flag className="h-4 w-4" />
+              <Flag className="h-3.5 w-3.5" />
               {currentAnswer?.marked ? '取消标记' : '标记'}
             </Button>
           </div>
@@ -293,7 +296,7 @@ export function ExamAttemptClient({ attempt }: { attempt: Attempt }) {
               onChange={handleCaseChange}
             />
           )}
-          <div className="mt-8 grid gap-3 sm:flex sm:justify-between">
+          <div className="mt-6 flex justify-between gap-3 border-t border-hairline pt-5">
             <Button
               variant="secondary"
               disabled={index === 0}
@@ -313,10 +316,10 @@ export function ExamAttemptClient({ attempt }: { attempt: Attempt }) {
       </div>
       {remaining <= EXAM_WARN_THRESHOLD_SEC ? (
         <p
-          className="flex items-center gap-2 rounded-2xl bg-red-50 p-4 font-black text-red-600"
+          className="flex items-center gap-2 rounded-[10px] border border-error/25 bg-error-soft p-4 text-sm font-medium text-error"
           role="alert"
         >
-          <AlertTriangle className="h-5 w-5" />
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           距离考试结束不足 10 分钟，请注意交卷。
         </p>
       ) : null}
@@ -342,9 +345,14 @@ const AnswerCard = memo(function AnswerCard({
   answeredCount,
 }: AnswerCardProps) {
   return (
-    <Card className="p-4 hover:translate-y-0">
-      <p className="mb-3 font-black text-navy">答题卡</p>
-      <div className="grid grid-cols-5 gap-2" role="list">
+    <Card className="p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <p className="geist-eyebrow">ANSWER SHEET</p>
+        <span className="font-mono text-xs text-mute">
+          {answeredCount}/{questions.length}
+        </span>
+      </div>
+      <div className="grid grid-cols-5 gap-1.5" role="list">
         {questions.map((item, i) => {
           const state = answers[item.question.id];
           const done =
@@ -359,13 +367,13 @@ const AnswerCard = memo(function AnswerCard({
               aria-label={`跳转到第 ${item.orderNumber} 题${done ? '（已答）' : '（未答）'}${state?.marked ? '（已标记）' : ''}`}
               aria-current={i === index ? 'true' : undefined}
               className={cn(
-                'h-10 rounded-xl text-sm font-black',
-                i === index && 'ring-2 ring-primary',
+                'h-9 rounded-[6px] border font-mono text-xs font-medium transition-colors',
+                i === index && 'ring-2 ring-link ring-offset-1',
                 state?.marked
-                  ? 'bg-softYellow'
+                  ? 'border-warning/50 bg-warning-soft text-warning-deep'
                   : done
-                    ? 'bg-primary text-white'
-                    : 'bg-gray-100 text-muted'
+                    ? 'border-ink bg-ink text-on-primary'
+                    : 'border-hairline bg-canvas text-mute hover:border-[#d4d4d4] hover:text-ink'
               )}
             >
               {item.orderNumber}
@@ -373,9 +381,6 @@ const AnswerCard = memo(function AnswerCard({
           );
         })}
       </div>
-      <p className="mt-4 text-sm font-semibold text-muted">
-        已答 {answeredCount}/{questions.length}
-      </p>
     </Card>
   );
 });
@@ -391,9 +396,9 @@ const ChoiceQuestion = memo(function ChoiceQuestion({ question, selected, onSele
     <>
       <MarkdownRenderer
         content={question.content}
-        className="text-xl font-black leading-relaxed text-navy [&>p]:my-2"
+        className="text-base font-medium leading-relaxed text-ink sm:text-lg [&>p]:my-2"
       />
-      <div className="mt-6 grid gap-3" role="radiogroup" aria-label="选项">
+      <div className="mt-5 grid gap-2.5" role="radiogroup" aria-label="选项">
         {question.options.map((option) => {
           const isSelected = selected === option.id;
           return (
@@ -403,11 +408,12 @@ const ChoiceQuestion = memo(function ChoiceQuestion({ question, selected, onSele
               aria-checked={isSelected}
               onClick={() => onSelect(option.id)}
               className={cn(
-                'rounded-3xl border-2 bg-white p-4 text-left font-bold transition hover:border-primary sm:p-5',
-                isSelected && 'border-primary bg-primary-soft'
+                'rounded-[10px] border border-hairline bg-canvas-elevated p-4 text-left text-sm text-ink transition-colors hover:border-[#d4d4d4]',
+                isSelected && 'border-ink bg-hairline-soft/70 font-medium'
               )}
             >
-              {option.label}. {option.content}
+              <span className="mr-2 font-mono font-semibold">{option.label}.</span>
+              {option.content}
             </button>
           );
         })}
@@ -431,24 +437,27 @@ const CaseQuestion = memo(function CaseQuestion({ question, value, onChange }: C
   );
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl bg-warm p-5">
-        <h3 className="text-xl font-black text-navy">{question.content}</h3>
+      <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+        <h3 className="text-base font-semibold text-ink">{question.content}</h3>
         <MarkdownRenderer
           content={question.caseScenario?.background ?? ''}
-          className="mt-4 font-semibold leading-8 text-muted [&_img]:mx-auto [&_img]:my-3 [&_img]:rounded-2xl"
+          className="mt-3 text-sm leading-7 text-body [&_img]:mx-auto [&_img]:my-3 [&_img]:rounded-[8px]"
         />
         <CaseFigures figures={question.caseScenario?.figures} />
       </div>
       <div className="space-y-4">
         {question.caseScenario?.subQuestions.map((sub) => (
-          <div key={sub.id} className="rounded-3xl bg-white p-4 shadow-sm">
-            <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-baseline">
-              <span className="font-black text-navy">（{sub.subNumber}）</span>
+          <div
+            key={sub.id}
+            className="rounded-[12px] border border-hairline bg-canvas-elevated p-4"
+          >
+            <div className="mb-2 flex flex-col gap-1.5 sm:flex-row sm:items-baseline">
+              <span className="font-mono text-sm font-semibold text-ink">（{sub.subNumber}）</span>
               <MarkdownRenderer
                 content={sub.content}
-                className="flex-1 font-black text-navy [&>p]:my-0"
+                className="flex-1 text-sm font-medium text-ink [&>p]:my-0"
               />
-              <span className="text-sm font-bold text-muted">· {sub.score}分</span>
+              <span className="font-mono text-xs text-mute">· {sub.score}分</span>
             </div>
             <label className="sr-only" htmlFor={`sub-${sub.id}`}>
               第 {sub.subNumber} 小题作答

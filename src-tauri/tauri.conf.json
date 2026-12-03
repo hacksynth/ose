@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "OSE 软考备考 - 软件设计师智能备考平台",
+        "title": "OSE 软考备考 - 系统分析师智能备考平台",
         "width": 1280,
         "height": 800,
         "minWidth": 900,
@@ -37,8 +37,6 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "resources": [
-      "binaries/standalone/**/*"
-    ]
+    "resources": ["binaries/standalone/**/*"]
   }
 }

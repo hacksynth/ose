@@ -1,19 +1,13 @@
-import type { Metadata } from 'next';
-import { Nunito } from 'next/font/google';
-import type { Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { PWARegister } from '@/components/pwa-register';
 
-const nunito = Nunito({
-  subsets: ['latin'],
-  variable: '--font-body',
-  weight: ['400', '500', '600', '700', '800', '900'],
-});
-
 export const metadata: Metadata = {
   title: { default: 'OSE 软考备考', template: '%s | OSE' },
-  description: 'OSE - Open Software Exam，一个开源的软考（软件设计师）备考系统。',
+  description: 'OSE - Open Software Exam，一个开源的软考（系统分析师）备考系统。',
   manifest: '/manifest.webmanifest',
   applicationName: 'OSE',
   appleWebApp: {
@@ -31,13 +25,13 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f97316',
+  themeColor: '#171717',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN">
-      <body className={nunito.variable}>
+    <html lang="zh-CN" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="font-sans">
         {children}
         <Toaster />
         <PWARegister />

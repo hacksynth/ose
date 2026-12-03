@@ -98,9 +98,9 @@ export function GenerateExamButton() {
       {open ? (
         <form
           onSubmit={submit}
-          className="absolute right-0 z-20 mt-3 w-80 space-y-4 rounded-3xl border border-white/80 bg-white p-5 shadow-lift"
+          className="ose-card-elevated absolute right-0 z-20 mt-2 w-80 space-y-4 p-5"
         >
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label>组卷类型</Label>
             <OSESelect
               value={sessionType}
@@ -116,7 +116,7 @@ export function GenerateExamButton() {
               }}
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label>题数（1-100）</Label>
             <Input
               type="number"
@@ -127,15 +127,15 @@ export function GenerateExamButton() {
             />
           </div>
           {error ? (
-            <p className="rounded-2xl bg-red-50 px-3 py-2 text-sm font-black text-red-600">
+            <p className="rounded-[6px] border border-error/25 bg-error-soft px-3 py-2 text-xs text-error">
               {error}
             </p>
           ) : null}
           <div className="flex gap-2">
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" size="sm" disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}确定
             </Button>
-            <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(false)}>
               取消
             </Button>
           </div>

@@ -22,7 +22,7 @@ type ChatSession = {
 const initialMessages: Message[] = [
   {
     role: 'assistant',
-    content: '你好，我是 OSE 智能助手。可以问我软考知识点、刷题方法或备考规划。',
+    content: '你好，我是 OSE 智能助手。可以问我系统分析师知识点、刷题方法或备考规划。',
   },
 ];
 
@@ -227,7 +227,6 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
       );
     } catch (error) {
       if ((error as { name?: string })?.name === 'AbortError') return;
-      // Append to (not overwrite) the assistant message — preserves any partial stream already received.
       const notice = '\n\n> 网络异常，回复可能不完整。';
       setMessages((prev) =>
         prev.map((message, index) => {
@@ -269,22 +268,17 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
       {open ? (
         <div
           className={cn(
-            'mb-4 flex h-[min(500px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] flex-col rounded-[1.5rem] border border-orange-100 bg-warm shadow-lift transition-all duration-200 md:h-[500px] md:w-[380px]',
+            'mb-3 flex h-[min(540px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[12px] border border-hairline bg-canvas shadow-floating md:h-[540px] md:w-[400px]',
             maximized && 'mb-0 h-screen w-screen rounded-none border-0 md:h-screen md:w-screen'
           )}
         >
-          <div
-            className={cn(
-              'flex items-center justify-between rounded-t-[1.5rem] bg-white/90 p-4',
-              maximized && 'rounded-none'
-            )}
-          >
-            <div>
-              <p className="font-black text-navy">OSE 智能助手</p>
-              <p className="text-xs font-bold text-muted">
-                {status.configured ? `当前供应商：${status.provider}` : '未配置 AI API Key'}
+          <div className="flex items-start justify-between border-b border-hairline bg-canvas-elevated p-4">
+            <div className="min-w-0 flex-1 pr-2">
+              <p className="text-sm font-semibold text-ink">OSE 智能助手</p>
+              <p className="font-mono text-[11px] text-mute">
+                {status.configured ? `PROVIDER: ${status.provider}` : '未配置 AI API Key'}
               </p>
-              <div className="mt-2 flex max-w-[230px] items-center gap-2 md:max-w-[300px]">
+              <div className="mt-2.5 flex max-w-[260px] items-center gap-1.5">
                 <OSESelect
                   value={activeSessionId ?? ''}
                   options={sessions.map((session) => ({
@@ -293,7 +287,7 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
                   }))}
                   placeholder="历史会话"
                   disabled={loading || !sessions.length}
-                  triggerClassName="h-9 min-w-0 flex-1 py-2 text-xs"
+                  triggerClassName="h-8 min-w-0 flex-1 py-1 text-xs"
                   onChange={switchSession}
                 />
                 <button
@@ -301,9 +295,9 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
                   onClick={newSession}
                   disabled={loading}
                   aria-label="新建会话"
-                  className="rounded-full p-2 hover:bg-primary-soft disabled:pointer-events-none disabled:opacity-50"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-hairline bg-canvas-elevated text-ink transition-colors hover:bg-hairline-soft disabled:pointer-events-none disabled:opacity-50"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
@@ -311,19 +305,20 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
               <button
                 onClick={() => setMaximized((value) => !value)}
                 aria-label={maximized ? '还原助手窗口' : '最大化助手窗口'}
-                className="rounded-full p-2 hover:bg-primary-soft"
+                className="flex h-8 w-8 items-center justify-center rounded-[6px] text-body transition-colors hover:bg-hairline-soft hover:text-ink"
               >
-                {maximized ? <Minimize2 className="h-5 w-5" /> : <Maximize2 className="h-5 w-5" />}
+                {maximized ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="关闭助手"
-                className="rounded-full p-2 hover:bg-primary-soft"
+                className="flex h-8 w-8 items-center justify-center rounded-[6px] text-body transition-colors hover:bg-hairline-soft hover:text-ink"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
           </div>
+
           <div
             className="flex-1 space-y-3 overflow-y-auto p-4"
             aria-live="polite"
@@ -336,8 +331,10 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
               >
                 <div
                   className={cn(
-                    'max-w-[85%] rounded-2xl p-3 text-sm shadow-sm',
-                    message.role === 'user' ? 'bg-primary-soft text-navy' : 'bg-white text-navy'
+                    'max-w-[85%] rounded-[10px] border p-3 text-sm',
+                    message.role === 'user'
+                      ? 'border-ink bg-ink text-on-primary [&_.prose]:text-on-primary [&_.prose_p]:text-on-primary'
+                      : 'border-hairline bg-canvas-elevated text-ink'
                   )}
                 >
                   <MarkdownRenderer content={message.content || (loading ? '正在思考...' : '')} />
@@ -346,10 +343,12 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
             ))}
             <div ref={bottomRef} />
           </div>
-          <div className="border-t border-orange-100 bg-white/80 p-3">
+
+          <div className="border-t border-hairline bg-canvas-elevated p-3">
             <div className="flex gap-2">
               <textarea
-                className="ose-input min-h-12 flex-1 resize-none"
+                className="ose-input min-h-10 flex-1 resize-none"
+                rows={1}
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={onKeyDown}
@@ -358,12 +357,19 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
                 aria-label="输入消息"
               />
               {loading ? (
-                <Button type="button" variant="secondary" onClick={cancel} aria-label="取消生成">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="icon"
+                  onClick={cancel}
+                  aria-label="取消生成"
+                >
                   <X className="h-4 w-4" />
                 </Button>
               ) : (
                 <Button
                   type="button"
+                  size="icon"
                   onClick={send}
                   disabled={!status.configured}
                   aria-label="发送消息"
@@ -378,10 +384,10 @@ export function AIAssistant({ defaultOpen = false }: { defaultOpen?: boolean }) 
       {!maximized ? (
         <button
           onClick={() => setOpen((value) => !value)}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lift transition hover:scale-105 hover:bg-primary-dark"
+          className="ml-auto flex h-12 w-12 items-center justify-center rounded-full border border-ink bg-ink text-on-primary shadow-floating transition-colors hover:bg-[#2e2e2e]"
           aria-label={open ? '收起 OSE 智能助手' : '打开 OSE 智能助手'}
         >
-          <Bot className="h-7 w-7" />
+          <Bot className="h-5 w-5" />
         </button>
       ) : null}
     </div>

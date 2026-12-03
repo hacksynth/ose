@@ -87,18 +87,18 @@ export function OSEDatePicker({
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
           <button id={id} type="button" className="ose-date-field w-full text-left">
-            <CalendarDays className="h-5 w-5 shrink-0 text-primary" />
+            <CalendarDays className="h-4 w-4 shrink-0 text-mute" />
             <span
               className={cn(
-                'min-w-0 flex-1 text-sm font-extrabold',
-                !selectedValue && 'text-muted'
+                'min-w-0 flex-1 text-sm font-normal',
+                selectedValue ? 'font-mono text-ink' : 'text-faint'
               )}
             >
               {selectedValue || '选择日期'}
             </span>
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-80 p-4">
+        <DropdownMenuContent align="start" className="w-80 p-3">
           <div className="flex items-center justify-between">
             <Button
               type="button"
@@ -109,7 +109,7 @@ export function OSEDatePicker({
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <p className="font-black text-navy">{formatMonth(monthDate)}</p>
+            <p className="text-sm font-medium text-ink">{formatMonth(monthDate)}</p>
             <Button
               type="button"
               variant="ghost"
@@ -120,7 +120,7 @@ export function OSEDatePicker({
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
-          <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-black text-muted">
+          <div className="mt-3 grid grid-cols-7 gap-1 text-center font-mono text-[11px] font-medium text-mute">
             {weekDays.map((day) => (
               <span key={day}>{day}</span>
             ))}
@@ -133,9 +133,12 @@ export function OSEDatePicker({
                   type="button"
                   onClick={() => setSelected(dateKey(day))}
                   className={cn(
-                    'flex h-9 items-center justify-center rounded-xl text-sm font-black transition hover:bg-primary-soft',
-                    dateKey(day) === selectedValue && 'bg-primary text-white hover:bg-primary',
-                    dateKey(day) === todayKey && dateKey(day) !== selectedValue && 'text-primary'
+                    'flex h-8 items-center justify-center rounded-[6px] font-mono text-xs font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink',
+                    dateKey(day) === selectedValue &&
+                      'bg-ink text-on-primary hover:bg-ink hover:text-on-primary',
+                    dateKey(day) === todayKey &&
+                      dateKey(day) !== selectedValue &&
+                      'border border-link text-link'
                   )}
                 >
                   {day.getUTCDate()}

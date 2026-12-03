@@ -55,22 +55,22 @@ export function PlanGenerateForm({ defaultDate }: { defaultDate: string }) {
   return (
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 md:grid-cols-2">
-        <label className="space-y-2">
+        <div className="space-y-1.5">
           <Label>目标考试日期</Label>
           <OSEDatePicker name="targetDate" defaultValue={defaultDate} required />
-        </label>
-        <label className="space-y-2">
+        </div>
+        <div className="space-y-1.5">
           <Label>每日学习时间</Label>
           <OSESelect
             value={dailyTime}
             options={dailyTimeOptions.map((option) => ({ value: option, label: option }))}
             onChange={setDailyTime}
           />
-        </label>
+        </div>
       </div>
       <div>
         <Label>学习偏好</Label>
-        <div className="mt-3 flex flex-wrap gap-3">
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {preferences.map((item) => (
             <button
               type="button"
@@ -80,7 +80,11 @@ export function PlanGenerateForm({ defaultDate }: { defaultDate: string }) {
                   prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
                 )
               }
-              className={`rounded-full px-4 py-2 text-sm font-black ${selected.includes(item) ? 'bg-primary text-white' : 'bg-white text-muted'}`}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                selected.includes(item)
+                  ? 'border-ink bg-ink text-on-primary'
+                  : 'border-hairline bg-canvas text-body hover:border-[#d4d4d4] hover:text-ink'
+              }`}
             >
               {item}
             </button>
@@ -88,10 +92,13 @@ export function PlanGenerateForm({ defaultDate }: { defaultDate: string }) {
         </div>
       </div>
       {error ? (
-        <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">{error}</p>
+        <p className="rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-sm text-error">
+          {error}
+        </p>
       ) : null}
-      <Button size="lg" disabled={loading}>
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}生成学习计划
+      <Button disabled={loading}>
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+        生成学习计划
       </Button>
     </form>
   );

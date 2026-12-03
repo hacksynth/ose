@@ -1,5 +1,5 @@
 /**
- * Shared 软件设计师 knowledge-point tree.
+ * Shared 系统分析师 knowledge-point tree.
  *
  * Used by both `seed.ts` and `seed-51cto.ts`, plus the classifier
  * (`scripts/classify-51cto-questions.ts`) — single source of truth.

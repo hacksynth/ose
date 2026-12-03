@@ -107,10 +107,11 @@ function imageStatusLabel(generation?: WrongNoteImageGeneration | null) {
 }
 
 function imageStatusClass(generation?: WrongNoteImageGeneration | null) {
-  if (generation?.status === 'COMPLETED') return 'bg-green-100 text-green-700';
-  if (isActiveImageStatus(generation?.status)) return 'bg-amber-100 text-amber-700';
-  if (generation?.status === 'FAILED') return 'bg-red-100 text-red-600';
-  return 'bg-gray-100 text-muted';
+  if (generation?.status === 'COMPLETED') return 'border-link/25 bg-link-soft/45 text-link-deep';
+  if (isActiveImageStatus(generation?.status))
+    return 'border-warning/35 bg-warning-soft text-warning-deep';
+  if (generation?.status === 'FAILED') return 'border-error/25 bg-error-soft text-error';
+  return 'border-hairline bg-canvas text-mute';
 }
 
 function isActiveExplanationStatus(status: WrongNoteExplanationStatus | undefined) {
@@ -126,10 +127,11 @@ function explanationStatusLabel(generation?: WrongNoteExplanationGeneration | nu
 }
 
 function explanationStatusClass(generation?: WrongNoteExplanationGeneration | null) {
-  if (generation?.status === 'COMPLETED') return 'bg-blue-100 text-blue-700';
-  if (isActiveExplanationStatus(generation?.status)) return 'bg-amber-100 text-amber-700';
-  if (generation?.status === 'FAILED') return 'bg-red-100 text-red-600';
-  return 'bg-gray-100 text-muted';
+  if (generation?.status === 'COMPLETED') return 'border-link/25 bg-link-soft/45 text-link-deep';
+  if (isActiveExplanationStatus(generation?.status))
+    return 'border-warning/35 bg-warning-soft text-warning-deep';
+  if (generation?.status === 'FAILED') return 'border-error/25 bg-error-soft text-error';
+  return 'border-hairline bg-canvas text-mute';
 }
 
 export function WrongNotesClient() {
@@ -353,9 +355,7 @@ export function WrongNotesClient() {
           ? {
               ...prev,
               items: prev.items.map((item) =>
-                item.id === id && generation
-                  ? { ...item, explanationGeneration: generation }
-                  : item
+                item.id === id && generation ? { ...item, explanationGeneration: generation } : item
               ),
             }
           : prev
@@ -379,7 +379,6 @@ export function WrongNotesClient() {
     }
   }
 
-  // Group topics by parent so the filter select reflects the tree structure.
   const topicGroups = useMemo(() => {
     const topics = data?.topics ?? [];
     const byId = new Map(topics.map((item) => [item.id, item]));
@@ -404,44 +403,45 @@ export function WrongNotesClient() {
   );
 
   return (
-    <main className="mx-auto mt-6 max-w-7xl space-y-6 md:mt-8">
-      <section className="rounded-[1.5rem] bg-white/90 p-6 shadow-soft sm:rounded-[2rem] sm:p-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="mb-3 text-sm font-black text-primary">Wrong Notes</p>
-            <h1 className="text-3xl font-black text-navy sm:text-4xl md:text-5xl">错题本</h1>
-            <p className="mt-3 font-semibold text-muted">把每一次错误变成下一次得分。</p>
-          </div>
-          <Button onClick={retryAll} className="w-full sm:w-auto">
-            <RefreshCw className="h-4 w-4" />
-            错题重练
-          </Button>
+    <main className="space-y-6">
+      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end">
+        <div>
+          <p className="geist-eyebrow">WRONG NOTES</p>
+          <h1 className="geist-heading-lg mt-2">错题本</h1>
+          <p className="geist-body-md mt-2">复盘高频错题，结合 AI 讲解与视觉复盘卡巩固薄弱点。</p>
         </div>
+        <Button onClick={retryAll} className="w-full sm:w-auto">
+          <RefreshCw className="h-4 w-4" />
+          错题重练
+        </Button>
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-softYellow p-6">
-          <p className="font-black text-muted">总错题数</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">{data?.stats.total ?? 0}</p>
+        <Card className="p-5">
+          <p className="geist-eyebrow">TOTAL</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-ink">{data?.stats.total ?? 0}</p>
+          <p className="geist-body-sm mt-1">总错题数</p>
         </Card>
-        <Card className="bg-softRose p-6">
-          <p className="font-black text-muted">未掌握</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">
+        <Card className="p-5">
+          <p className="geist-eyebrow">UNMASTERED</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-error">
             {data?.stats.unmastered ?? 0}
           </p>
+          <p className="geist-body-sm mt-1">未掌握</p>
         </Card>
-        <Card className="bg-softGreen p-6">
-          <p className="font-black text-muted">已掌握</p>
-          <p className="mt-3 text-4xl font-black text-navy sm:text-5xl">
+        <Card className="p-5">
+          <p className="geist-eyebrow">MASTERED</p>
+          <p className="mt-3 font-mono text-3xl font-semibold text-link">
             {data?.stats.mastered ?? 0}
           </p>
+          <p className="geist-body-sm mt-1">已掌握</p>
         </Card>
       </section>
 
-      <Card className="p-5 hover:translate-y-0">
+      <Card className="p-5">
         <div className="grid gap-4 md:grid-cols-3">
-          <label className="space-y-2">
-            <span className="text-sm font-black text-navy">知识点</span>
+          <div className="space-y-1.5">
+            <span className="geist-label-sm block">知识点</span>
             <OSESelect
               value={topic}
               options={[{ value: '', label: '全部知识点' }]}
@@ -451,9 +451,9 @@ export function WrongNotesClient() {
                 setPage(1);
               }}
             />
-          </label>
-          <label className="space-y-2">
-            <span className="text-sm font-black text-navy">状态</span>
+          </div>
+          <div className="space-y-1.5">
+            <span className="geist-label-sm block">状态</span>
             <OSESelect
               value={status}
               options={[
@@ -466,26 +466,25 @@ export function WrongNotesClient() {
                 setPage(1);
               }}
             />
-          </label>
+          </div>
         </div>
       </Card>
 
       {loading ? (
-        <Card className="p-8 text-center font-black text-muted">
-          <Loader2 className="mx-auto mb-3 h-7 w-7 animate-spin text-primary" />
+        <Card className="p-8 text-center text-sm text-mute">
+          <Loader2 className="mx-auto mb-3 h-5 w-5 animate-spin text-ink" />
           正在加载错题...
         </Card>
       ) : null}
       {!loading && data && data.items.length === 0 ? (
         <Card className="p-10 text-center">
-          <div className="text-5xl" role="img" aria-label="开心">
-            😊
-          </div>
-          <h2 className="mt-4 text-3xl font-black text-navy">还没有错题，继续保持！</h2>
-          <p className="mt-2 font-semibold text-muted">多练习、多复盘，状态会越来越稳。</p>
+          <p className="geist-eyebrow">ALL CLEAR</p>
+          <h2 className="geist-heading-md mt-2">暂无错题记录</h2>
+          <p className="geist-body-md mt-1">继续练习与复盘，保持稳定节奏。</p>
         </Card>
       ) : null}
-      <div className="space-y-4">
+
+      <div className="space-y-3">
         {data?.items.map((item) => (
           <WrongNoteRow
             key={item.id}
@@ -497,20 +496,26 @@ export function WrongNotesClient() {
           />
         ))}
       </div>
+
       {data && data.pagination.totalPages > 1 ? (
-        <div className="flex justify-center gap-3">
+        <div className="flex items-center justify-center gap-2">
           <Button
             variant="secondary"
+            size="sm"
             disabled={page <= 1}
             onClick={() => setPage((value) => value - 1)}
           >
             上一页
           </Button>
-          <span className="rounded-2xl bg-white px-4 py-3 font-black text-muted" aria-live="polite">
+          <span
+            className="rounded-[6px] border border-hairline bg-canvas-elevated px-3 py-1.5 font-mono text-xs text-mute"
+            aria-live="polite"
+          >
             {page}/{data.pagination.totalPages}
           </span>
           <Button
             variant="secondary"
+            size="sm"
             disabled={page >= data.pagination.totalPages}
             onClick={() => setPage((value) => value + 1)}
           >
@@ -599,24 +604,26 @@ const WrongNoteRow = memo(function WrongNoteRow({
   }
 
   return (
-    <Card className="p-5 hover:translate-y-0">
+    <Card className="p-5">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
         <div className="min-w-0 flex-1">
-          <div className="mb-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-black text-primary">
+          <div className="mb-2.5 flex flex-wrap gap-1.5">
+            <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink">
               {topicName}
             </span>
             <span
               className={cn(
-                'rounded-full px-3 py-1 text-xs font-black',
-                item.markedMastered ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'
+                'rounded-full border px-2.5 py-0.5 text-xs font-medium',
+                item.markedMastered
+                  ? 'border-link/25 bg-link-soft/45 text-link-deep'
+                  : 'border-error/25 bg-error-soft text-error'
               )}
             >
               {item.markedMastered ? '已掌握' : '未掌握'}
             </span>
             <span
               className={cn(
-                'rounded-full px-3 py-1 text-xs font-black',
+                'rounded-full border px-2.5 py-0.5 text-xs font-medium',
                 imageStatusClass(item.imageGeneration)
               )}
               title={item.imageGeneration?.errorMessage ?? undefined}
@@ -625,7 +632,7 @@ const WrongNoteRow = memo(function WrongNoteRow({
             </span>
             <span
               className={cn(
-                'rounded-full px-3 py-1 text-xs font-black',
+                'rounded-full border px-2.5 py-0.5 text-xs font-medium',
                 explanationStatusClass(item.explanationGeneration)
               )}
               title={item.explanationGeneration?.errorMessage ?? undefined}
@@ -633,16 +640,17 @@ const WrongNoteRow = memo(function WrongNoteRow({
               {explanationStatusLabel(item.explanationGeneration)}
             </span>
           </div>
-          <h2 className="font-black leading-relaxed text-navy">{preview}</h2>
-          <p className="mt-2 text-sm font-semibold text-muted">
+          <h2 className="text-base font-medium leading-relaxed text-ink">{preview}</h2>
+          <p className="geist-body-sm mt-1.5 font-mono">
             做错 {item.wrongCount} 次 · 最近做错 {formatTime(item.lastWrongAt)}
           </p>
         </div>
+
         {completedImageUrl ? (
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative h-36 w-full shrink-0 overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-soft transition hover:scale-[1.01] sm:h-28 sm:w-24 md:w-28"
+            className="relative h-32 w-full shrink-0 overflow-hidden rounded-[8px] border border-hairline bg-canvas-elevated transition-colors hover:border-[#d4d4d4] sm:h-24 sm:w-20 md:w-24"
             aria-label="查看错题讲解图"
           >
             <Image
@@ -650,44 +658,54 @@ const WrongNoteRow = memo(function WrongNoteRow({
               alt="错题讲解图缩略图"
               fill
               unoptimized
-              sizes="(max-width: 640px) 100vw, 112px"
+              sizes="(max-width: 640px) 100vw, 96px"
               className="object-cover object-top"
             />
-            <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-1 text-[11px] font-black text-navy shadow-soft">
+            <span className="absolute bottom-1.5 left-1.5 rounded-full border border-hairline bg-canvas-elevated/95 px-2 py-0.5 text-[10px] font-medium text-ink">
               讲解图
             </span>
           </button>
         ) : null}
-        <div className="grid gap-2 sm:flex sm:flex-wrap">
+
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="secondary"
+            size="sm"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label={open ? '收起详情' : '展开详情'}
           >
-            {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
             详情
           </Button>
           <Button
             variant="secondary"
+            size="sm"
             onClick={() => onToggle(item.id, !item.markedMastered)}
             aria-pressed={item.markedMastered}
           >
             {item.markedMastered ? '取消掌握' : '标记已掌握'}
           </Button>
-          <Button variant="ghost" onClick={() => onDelete(item.id)} aria-label="从错题本删除">
-            <Trash2 className="h-4 w-4" />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onDelete(item.id)}
+            aria-label="从错题本删除"
+            className="text-mute hover:text-error"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
             删除
           </Button>
         </div>
       </div>
+
       {open ? (
-        <div className="mt-6 border-t border-orange-100 pt-6">
+        <div className="mt-5 border-t border-hairline pt-5">
           <MarkdownRenderer
             content={item.question.content}
-            className="text-xl font-black leading-relaxed text-navy [&_img]:my-3 [&_img]:rounded-2xl"
+            className="text-base font-medium leading-relaxed text-ink [&_img]:my-3 [&_img]:rounded-[8px]"
           />
-          <div className="mt-5 grid gap-3">
+          <div className="mt-4 grid gap-2">
             {item.question.options.map((option) => {
               const isWrong = option.id === item.wrongOptionId;
               const isCorrect = option.id === item.correctOption?.id;
@@ -700,23 +718,24 @@ const WrongNoteRow = memo(function WrongNoteRow({
                   disabled={!retrying || Boolean(result)}
                   onClick={() => setSelected(option.id)}
                   className={cn(
-                    'rounded-2xl border-2 bg-white p-4 text-left font-bold transition',
-                    isWrong && !retrying && 'border-red-300 bg-red-50 text-red-700',
-                    isCorrect && !retrying && 'border-green-300 bg-green-50 text-green-700',
-                    retrySelected && !result && 'border-primary bg-primary-soft',
-                    retryCorrect && result && 'border-green-300 bg-green-50 text-green-700',
-                    retryWrong && 'border-red-300 bg-red-50 text-red-700'
+                    'rounded-[8px] border border-hairline bg-canvas-elevated p-3.5 text-left text-sm text-ink transition-colors',
+                    isWrong && !retrying && 'border-error/40 bg-error-soft text-error-deep',
+                    isCorrect && !retrying && 'border-link/40 bg-link-soft/40 text-link-deep',
+                    retrySelected && !result && 'border-ink bg-hairline-soft/70 font-medium',
+                    retryCorrect && result && 'border-link/40 bg-link-soft/40 text-link-deep',
+                    retryWrong && 'border-error/40 bg-error-soft text-error-deep'
                   )}
                 >
-                  {option.label}. {option.content}
+                  <span className="mr-2 font-mono font-semibold">{option.label}.</span>
+                  {option.content}
                 </button>
               );
             })}
           </div>
           {!retrying ? (
-            <div className="mt-5 rounded-3xl bg-white p-5 shadow-soft">
-              <p className="font-black text-navy">解析</p>
-              <p className="mt-2 font-semibold leading-7 text-muted">{item.question.explanation}</p>
+            <div className="mt-5 rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="geist-eyebrow">EXPLANATION</p>
+              <p className="mt-2 text-sm leading-7 text-body">{item.question.explanation}</p>
               <AIWrongNoteExplanationButton
                 wrongNoteId={item.id}
                 questionId={item.question.id}
@@ -732,30 +751,32 @@ const WrongNoteRow = memo(function WrongNoteRow({
             </div>
           ) : null}
           {result ? (
-            <div className="mt-5 rounded-3xl bg-white p-5 shadow-soft">
-              <p className="flex items-center gap-2 font-black text-navy">
+            <div className="mt-5 rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-ink">
                 {result.isCorrect ? (
-                  <CheckCircle2 className="h-5 w-5 text-green-600" />
+                  <CheckCircle2 className="h-4 w-4 text-link" />
                 ) : (
-                  <XCircle className="h-5 w-5 text-red-500" />
+                  <XCircle className="h-4 w-4 text-error" />
                 )}
                 {result.isCorrect ? '重练答对了，可以标记掌握' : '这次仍然答错，继续留在错题本'}
               </p>
-              <p className="mt-2 font-semibold leading-7 text-muted">{result.explanation}</p>
+              <p className="mt-2 text-sm leading-7 text-body">{result.explanation}</p>
               {result.isCorrect ? (
-                <Button className="mt-4" onClick={() => onToggle(item.id, true)}>
+                <Button className="mt-4" size="sm" onClick={() => onToggle(item.id, true)}>
                   标记已掌握
                 </Button>
               ) : null}
             </div>
           ) : null}
-          <div className="mt-5 grid gap-3 sm:flex">
+          <div className="mt-5 flex flex-wrap gap-2">
             {retrying ? (
-              <Button onClick={submitRetry} disabled={!selected || submitting}>
-                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}提交重练
+              <Button size="sm" onClick={submitRetry} disabled={!selected || submitting}>
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                提交重练
               </Button>
             ) : (
               <Button
+                size="sm"
                 onClick={() => {
                   setRetrying(true);
                   setResult(null);
@@ -769,6 +790,7 @@ const WrongNoteRow = memo(function WrongNoteRow({
             {retrying ? (
               <Button
                 variant="secondary"
+                size="sm"
                 onClick={() => {
                   setRetrying(false);
                   setResult(null);

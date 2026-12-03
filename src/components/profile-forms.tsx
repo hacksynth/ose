@@ -85,15 +85,15 @@ export function ProfileForms({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {message ? (
-        <p className="rounded-2xl bg-primary-soft px-4 py-3 text-sm font-black text-primary">
+        <p className="rounded-[6px] border border-link/25 bg-link-soft/45 px-4 py-2.5 text-sm font-medium text-link-deep">
           {message}
         </p>
       ) : null}
-      <form onSubmit={updateName} className="rounded-3xl bg-white p-5 shadow-soft">
+      <form onSubmit={updateName} className="ose-card p-5">
         <Label htmlFor="name">修改用户名</Label>
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
           <Input
             id="name"
             value={name}
@@ -105,9 +105,9 @@ export function ProfileForms({
           </Button>
         </div>
       </form>
-      <form onSubmit={updateExamDate} className="rounded-3xl bg-white p-5 shadow-soft">
+      <form onSubmit={updateExamDate} className="ose-card p-5">
         <Label htmlFor="targetExamDate">目标考试时间</Label>
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
           <div className="flex-1">
             <OSEDatePicker
               id="targetExamDate"
@@ -119,13 +119,11 @@ export function ProfileForms({
             {loadingExamDate ? <Loader2 className="h-4 w-4 animate-spin" /> : null}保存
           </Button>
         </div>
-        <p className="mt-2 text-sm font-semibold text-muted">
-          用于仪表盘倒计时和生成学习计划的默认日期。
-        </p>
+        <p className="geist-body-sm mt-2">用于概览页倒计时和生成学习计划的默认日期。</p>
       </form>
-      <form onSubmit={updatePassword} className="rounded-3xl bg-white p-5 shadow-soft">
+      <form onSubmit={updatePassword} className="ose-card p-5">
         <Label>修改密码</Label>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
           <Input
             name="oldPassword"
             type="password"

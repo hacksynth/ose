@@ -16,29 +16,32 @@ const ToastViewport = ({
     {...props}
   />
 );
+
 const Toast = ({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root>) => (
   <ToastPrimitives.Root
     className={cn(
-      'rounded-2xl border border-orange-100 bg-white p-4 text-navy shadow-lift',
+      'rounded-[12px] border border-hairline bg-canvas-elevated p-4 text-ink shadow-floating',
       className
     )}
     {...props}
   />
 );
+
 const ToastTitle = ({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof ToastPrimitives.Title>) => (
-  <ToastPrimitives.Title className={cn('font-black', className)} {...props} />
+  <ToastPrimitives.Title className={cn('text-sm font-semibold text-ink', className)} {...props} />
 );
+
 const ToastDescription = ({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof ToastPrimitives.Description>) => (
-  <ToastPrimitives.Description className={cn('text-sm text-muted', className)} {...props} />
+  <ToastPrimitives.Description className={cn('mt-1 text-sm text-body', className)} {...props} />
 );
 
 export { ToastProvider, ToastViewport, Toast, ToastTitle, ToastDescription };

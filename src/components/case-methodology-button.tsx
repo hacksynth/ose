@@ -51,19 +51,23 @@ export function CaseMethodologyButton({ caseScenarioId }: { caseScenarioId: stri
   }
 
   return (
-    <div className="mt-5">
-      <Button type="button" variant="secondary" onClick={load} disabled={loading}>
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bot className="h-4 w-4" />}
+    <div className="mt-4">
+      <Button type="button" variant="secondary" size="sm" onClick={load} disabled={loading}>
+        {loading ? (
+          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        ) : (
+          <Bot className="h-3.5 w-3.5" />
+        )}
         {loading ? 'AI 正在梳理解题思路...' : 'AI 解题思路'}
       </Button>
       {error ? (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-black text-red-600">
+        <p className="mt-3 rounded-[6px] border border-error/25 bg-error-soft px-3.5 py-2.5 text-xs text-error">
           {error}
         </p>
       ) : null}
       {content ? (
-        <Card className="mt-4 bg-softYellow/60 p-5 hover:translate-y-0">
-          <div className="mb-4 flex justify-end">
+        <Card className="mt-4 bg-canvas p-5">
+          <div className="mb-3 flex justify-end">
             <ContinueAIChatButton
               title="AI 解题思路"
               messages={[

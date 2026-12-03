@@ -52,19 +52,21 @@ function QuestionHistoryChip({
 }) {
   if (!entry) {
     return (
-      <span className="rounded-full bg-muted/10 px-2 py-0.5 text-xs font-bold text-muted">
+      <span className="rounded-full border border-hairline bg-canvas px-2.5 py-0.5 text-xs text-mute">
         未做过
       </span>
     );
   }
   return (
     <span
-      className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-        entry.lastIsCorrect ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-700'
+      className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+        entry.lastIsCorrect
+          ? 'border-link/25 bg-link-soft/50 text-link-deep'
+          : 'border-warning/35 bg-warning-soft text-warning-deep'
       }`}
     >
       做过 {entry.attempts} 次 · 上次{entry.lastIsCorrect ? '答对' : '答错'}
-      {showOption ? ` · 上次选了 ${entry.lastSelectedOptionLabel}` : ''}
+      {showOption ? ` · 上次选 ${entry.lastSelectedOptionLabel}` : ''}
     </span>
   );
 }
@@ -225,7 +227,8 @@ export function PracticeSession() {
 
   if (!question && !summary) {
     return (
-      <Card className="mx-auto mt-6 max-w-3xl p-6 text-center font-bold text-muted sm:p-8">
+      <Card className="mx-auto max-w-3xl p-8 text-center text-sm text-mute">
+        <Loader2 className="mx-auto mb-3 h-5 w-5 animate-spin text-ink" />
         正在载入练习...
       </Card>
     );
@@ -233,50 +236,56 @@ export function PracticeSession() {
 
   if (summary) {
     return (
-      <main className="mx-auto mt-6 max-w-5xl md:mt-8">
-        <Card className="p-5 sm:p-8 md:p-10">
-          <p className="text-sm font-black text-primary">
-            {summary.mode === 'wrong-note-retry' ? '错题重练完成' : '练习完成'}
+      <main className="mx-auto max-w-4xl">
+        <Card className="p-6 sm:p-8">
+          <p className="geist-eyebrow">
+            {summary.mode === 'wrong-note-retry' ? 'WRONG NOTE RETRY' : 'SESSION SUMMARY'}
           </p>
-          <h1 className="mt-3 text-3xl font-black text-navy sm:text-4xl">
+          <h1 className="geist-heading-lg mt-2">
             {summary.mode === 'wrong-note-retry' ? '掌握改进统计' : '本次练习总结'}
           </h1>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-3xl bg-softYellow p-6">
-              <p className="font-black text-muted">总题数</p>
-              <p className="mt-3 text-4xl font-black">{summary.total}</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="geist-eyebrow">TOTAL</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-ink">{summary.total}</p>
+              <p className="geist-body-sm mt-1">总题数</p>
             </div>
-            <div className="rounded-3xl bg-softGreen p-6">
-              <p className="font-black text-muted">正确数</p>
-              <p className="mt-3 text-4xl font-black">{summary.correct}</p>
+            <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="geist-eyebrow">CORRECT</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-link">{summary.correct}</p>
+              <p className="geist-body-sm mt-1">正确数</p>
             </div>
-            <div className="rounded-3xl bg-softBlue p-6">
-              <p className="font-black text-muted">正确率</p>
-              <p className="mt-3 text-4xl font-black">{summary.accuracy}%</p>
+            <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="geist-eyebrow">ACCURACY</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-ink">{summary.accuracy}%</p>
+              <p className="geist-body-sm mt-1">正确率</p>
             </div>
-            <div className="rounded-3xl bg-softRose p-6">
-              <p className="font-black text-muted">用时</p>
-              <p className="mt-3 text-4xl font-black">{formatSeconds(summary.timeSpent)}</p>
+            <div className="rounded-[12px] border border-hairline bg-canvas p-5">
+              <p className="geist-eyebrow">DURATION</p>
+              <p className="mt-2 font-mono text-3xl font-semibold text-ink">
+                {formatSeconds(summary.timeSpent)}
+              </p>
+              <p className="geist-body-sm mt-1">总用时</p>
             </div>
           </div>
-          <div className="mt-8 rounded-3xl bg-white p-6 shadow-soft">
-            <h2 className="text-2xl font-black text-navy">薄弱知识点</h2>
+          <div className="mt-6 rounded-[12px] border border-hairline bg-canvas p-5">
+            <h2 className="geist-heading-md">薄弱知识点</h2>
             {summary.weakTopics.length ? (
-              <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {summary.weakTopics.map((topic) => (
                   <span
                     key={topic.name}
-                    className="rounded-full bg-primary-soft px-4 py-2 font-black text-primary"
+                    className="rounded-full border border-error/25 bg-error-soft px-3 py-1 text-xs font-medium text-error"
                   >
                     {topic.name} · 错 {topic.wrong} 题
                   </span>
                 ))}
               </div>
             ) : (
-              <p className="mt-3 font-semibold text-muted">本次没有错题，保持状态！</p>
+              <p className="geist-body-md mt-2">本次没有错题，保持状态。</p>
             )}
           </div>
-          <div className="mt-8 grid gap-3 sm:flex">
+          <div className="mt-6 flex flex-wrap gap-2.5">
             <Button asChild className="w-full sm:w-auto">
               <Link href="/practice">
                 <Home className="h-4 w-4" />
@@ -284,7 +293,7 @@ export function PracticeSession() {
               </Link>
             </Button>
             <Button asChild variant="secondary" className="w-full sm:w-auto">
-              <Link href="/dashboard">回到仪表盘</Link>
+              <Link href="/dashboard">回到概览</Link>
             </Button>
           </div>
         </Card>
@@ -293,41 +302,46 @@ export function PracticeSession() {
   }
 
   return (
-    <main className="mx-auto mt-6 max-w-5xl space-y-5 md:mt-8 md:space-y-6">
-      <Card className="p-5 md:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="font-black text-navy">
-            第 {index + 1}/{questions.length} 题
+    <main className="mx-auto max-w-4xl space-y-4">
+      <Card className="p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-mono text-sm font-medium text-ink">
+            第 {index + 1} / {questions.length} 题
+            {correctCount > 0 ? (
+              <span className="ml-2 text-xs text-mute">已对 {correctCount}</span>
+            ) : null}
           </span>
-          <span className="rounded-full bg-primary-soft px-4 py-2 text-sm font-black text-primary">
+          <span className="rounded-full border border-hairline bg-canvas px-3 py-1 text-xs font-medium text-body">
             {question.knowledgePoint.parent?.name ?? question.knowledgePoint.name} ·{' '}
             {question.knowledgePoint.name}
           </span>
-          <span className="flex items-center gap-2 font-black text-muted">
+          <span className="flex items-center gap-1.5 font-mono text-sm text-mute">
             <Clock3 className="h-4 w-4" />
             {formatSeconds(elapsed)}
           </span>
         </div>
-        <div className="h-3 overflow-hidden rounded-full bg-orange-100">
+        <div className="h-1.5 overflow-hidden rounded-full bg-hairline-soft">
           <div
-            className="h-full rounded-full bg-primary transition-all"
+            className="h-full rounded-full bg-ink transition-all duration-200"
             style={{ width: `${progress}%` }}
           />
         </div>
       </Card>
 
-      <Card className="p-5 sm:p-7 md:p-10">
+      <Card className="p-6 sm:p-8">
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <p className="text-sm font-black text-muted">
-            2023 上午 · 第 {question.questionNumber} 题 · 难度 {question.difficulty}
+          <p className="font-mono text-xs text-mute">
+            第 {question.questionNumber} 题 · 难度 {question.difficulty}
           </p>
-          {mode !== 'exam' && mode !== 'mock' && <QuestionHistoryChip entry={history[question.id]} showOption={Boolean(result)} />}
+          {mode !== 'exam' && mode !== 'mock' ? (
+            <QuestionHistoryChip entry={history[question.id]} showOption={Boolean(result)} />
+          ) : null}
         </div>
         <MarkdownRenderer
           content={question.content}
-          className="text-xl font-black leading-relaxed text-navy md:text-3xl [&_img]:my-3 [&_img]:rounded-2xl"
+          className="text-lg font-medium leading-relaxed text-ink sm:text-xl [&_img]:my-3 [&_img]:rounded-[8px]"
         />
-        <div className="mt-8 grid gap-4">
+        <div className="mt-6 grid gap-2.5">
           {question.options.map((option) => {
             const submittedOption = result?.options.find((item) => item.id === option.id);
             const isSelected = selectedOptionId === option.id;
@@ -340,25 +354,25 @@ export function PracticeSession() {
                 disabled={Boolean(result)}
                 onClick={() => setSelectedOptionId(option.id)}
                 className={cn(
-                  'flex w-full cursor-pointer items-start gap-3 rounded-3xl border-2 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft sm:gap-4 sm:p-5',
-                  isSelected && !result && 'border-primary bg-primary-soft',
-                  isCorrect && result && 'border-green-300 bg-green-50',
-                  isWrongSelected && 'border-red-300 bg-red-50'
+                  'flex w-full cursor-pointer items-start gap-3 rounded-[10px] border border-hairline bg-canvas-elevated p-4 text-left transition-colors hover:border-[#d4d4d4] disabled:cursor-default',
+                  isSelected && !result && 'border-ink bg-hairline-soft/70',
+                  isCorrect && result && 'border-link bg-link-soft/35',
+                  isWrongSelected && 'border-error bg-error-soft'
                 )}
               >
                 <span
                   className={cn(
-                    'flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-warm font-black text-navy',
-                    isSelected && !result && 'bg-primary text-white',
-                    isCorrect && result && 'bg-green-500 text-white',
-                    isWrongSelected && 'bg-red-500 text-white'
+                    'flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-hairline bg-canvas font-mono text-xs font-semibold text-ink',
+                    isSelected && !result && 'border-ink bg-ink text-on-primary',
+                    isCorrect && result && 'border-link bg-link text-on-primary',
+                    isWrongSelected && 'border-error bg-error text-on-primary'
                   )}
                 >
                   {option.label}
                 </span>
                 <MarkdownRenderer
                   content={option.content}
-                  className="min-w-0 flex-1 pt-1 font-bold leading-relaxed text-navy prose-p:my-0 prose-img:my-2 prose-img:max-h-80 prose-img:rounded-xl"
+                  className="min-w-0 flex-1 pt-0.5 text-sm font-normal leading-relaxed text-ink prose-p:my-0 prose-img:my-2 prose-img:max-h-80 prose-img:rounded-[8px]"
                 />
               </button>
             );
@@ -366,21 +380,21 @@ export function PracticeSession() {
         </div>
 
         {result ? (
-          <div className="mt-8 rounded-3xl bg-white p-6 shadow-soft">
-            <div className="mb-3 flex items-center gap-2 text-xl font-black text-navy">
+          <div className="mt-6 rounded-[12px] border border-hairline bg-canvas p-5">
+            <div className="mb-2 flex items-center gap-2 text-base font-semibold text-ink">
               {result.isCorrect ? (
-                <CheckCircle2 className="h-6 w-6 text-green-600" />
+                <CheckCircle2 className="h-5 w-5 text-link" />
               ) : (
-                <XCircle className="h-6 w-6 text-red-500" />
+                <XCircle className="h-5 w-5 text-error" />
               )}
               {result.isCorrect ? '回答正确' : '回答错误'}
             </div>
-            <p className="font-semibold leading-8 text-muted">{result.explanation}</p>
+            <p className="text-sm leading-7 text-body">{result.explanation}</p>
             <AIExplainButton questionId={question.id} userAnswerOptionId={selectedOptionId} />
           </div>
         ) : null}
 
-        <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col justify-between gap-2.5 border-t border-hairline pt-5 sm:flex-row sm:items-center">
           <Button
             variant="secondary"
             onClick={previousQuestion}
@@ -390,14 +404,15 @@ export function PracticeSession() {
             <ArrowLeft className="h-4 w-4" />
             上一题
           </Button>
-          <div className="grid gap-3 sm:flex sm:w-auto">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
             {!result ? (
               <Button
                 onClick={submitAnswer}
                 disabled={!selectedOptionId || submitting}
                 className="w-full sm:w-auto"
               >
-                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}确认作答
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                确认作答
               </Button>
             ) : null}
             <Button

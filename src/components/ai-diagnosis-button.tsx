@@ -63,8 +63,8 @@ export function AIDiagnosisButton() {
         {loading ? 'AI 正在分析...' : 'AI 智能诊断'}
       </Button>
       {content ? (
-        <Card className="mt-5 bg-softYellow/60 p-6 hover:translate-y-0">
-          <div className="mb-4 flex justify-end">
+        <Card className="mt-4 bg-canvas p-5">
+          <div className="mb-3 flex justify-end">
             <ContinueAIChatButton
               title="AI 学情诊断"
               messages={[

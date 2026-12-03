@@ -42,10 +42,10 @@ export function OSESelect({
       <DropdownMenuItem
         key={option.value}
         onSelect={() => onChange(option.value)}
-        className="justify-between"
+        className={cn('justify-between', active && 'font-medium text-ink')}
       >
         <span className="truncate">{option.label}</span>
-        {active ? <Check className="h-4 w-4 shrink-0 text-primary" /> : null}
+        {active ? <Check className="h-4 w-4 shrink-0 text-ink" /> : null}
       </DropdownMenuItem>
     );
   }
@@ -57,14 +57,14 @@ export function OSESelect({
           type="button"
           disabled={disabled}
           className={cn(
-            'ose-input flex h-12 w-full items-center justify-between gap-3 text-left text-sm font-extrabold disabled:pointer-events-none disabled:opacity-50',
+            'ose-input flex h-10 w-full items-center justify-between gap-2 text-left text-sm font-normal disabled:pointer-events-none disabled:opacity-50',
             triggerClassName
           )}
         >
-          <span className={cn('min-w-0 flex-1 truncate', !selected && 'text-muted')}>
+          <span className={cn('min-w-0 flex-1 truncate', !selected && 'text-faint')}>
             {selected?.label ?? placeholder}
           </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-primary" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-mute" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
